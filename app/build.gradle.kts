@@ -75,11 +75,11 @@ android {
             resValue("string", "app_name", "Elektron (T)")
             manifestPlaceholders["uriScheme"] = "elektest"
             buildConfigField("String", "CHAIN", "\"testnet\"")
-            buildConfigField("String", "NODE_CHAIN_ARG", "\"-testnet\"")
-            buildConfigField("String", "DATADIR_NAME", "\"node-testnet\"")
+            buildConfigField("String", "NODE_CHAIN_ARG", "\"-testnet4\"")
+            buildConfigField("String", "DATADIR_NAME", "\"node-testnet4\"")
             buildConfigField("String", "BECH32_HRP", "\"tbe\"")
-            buildConfigField("int", "P2P_PORT", "18333")
-            buildConfigField("int", "RPC_PORT", "18332")
+            buildConfigField("int", "P2P_PORT", "48333")
+            buildConfigField("int", "RPC_PORT", "48332")
             buildConfigField("String", "DEFAULT_THEME", "\"red\"")
             buildConfigField("boolean", "IS_TESTNET", "true")
         }

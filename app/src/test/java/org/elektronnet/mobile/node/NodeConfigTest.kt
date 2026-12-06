@@ -24,7 +24,7 @@ class NodeConfigTest {
 
     @Test
     fun testnetUsesTestnetArgument() {
-        assertTrue(config(Chain.Testnet).arguments().contains("-testnet"))
+        assertTrue(config(Chain.Testnet).arguments().contains("-testnet4"))
     }
 
     @Test

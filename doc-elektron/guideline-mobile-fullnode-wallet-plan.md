@@ -831,7 +831,7 @@ All questions of the first drafts are answered. Decisions of October 18, 2026 ar
 | Q6 | Lightning | Open path, integrated as if the infrastructure existed, disabled in v1 | §8.4.2 |
 | Q7 | URI scheme | `elek:` (testnet `elektest:`) | §8.4.1, X10 |
 | Q8 | Release Core ref | Latest tagged release, dev and nightly track `main` | §11.1 |
-| Q9 | Testnet flavor | Separate build with its own ID `org.elektronnet.mobiletestnet`. Chain is `testnet` (testnet3) with `-testnet`, P2P 18333, RPC 18332, HRP `tbe`; upstream calls testnet3 deprecated, see the distribution guideline | distribution guideline |
+| Q9 | Testnet flavor | Separate build with its own ID `org.elektronnet.mobiletestnet`. Chain is `testnet` on Testnet4 with `-testnet4`, P2P 48333, RPC 48332, HRP `tbe`, see the distribution guideline | distribution guideline |
 | Q10 | `-fastprune` default | On by default, opt-out in settings | §3.2, `core-source.env` |
 | Q11 | Ticker | ELEK only | all texts |
 | Q12 | Languages | English plus the most widespread languages in two tiers (Chinese, Arabic, Japanese, Korean and more) | §3.5 |

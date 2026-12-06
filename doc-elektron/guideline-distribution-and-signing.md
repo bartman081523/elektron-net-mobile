@@ -22,7 +22,7 @@ Requirement levels follow common practice: **MUST** = mandatory for correct/safe
 | Channels in v1 | GitHub repository and releases, direct APK, F-Droid, Google Play, and any other channel that accepts a signed APK |
 | Google Play account | The existing developer account is inactive. A new, separate account is opened for Elektron Net. |
 | Signing | Signed release APKs are required. One release key, one fingerprint, published. |
-| Testnet chain | `testnet` (testnet3, started with `-testnet`), decided October 18, 2026. Not testnet4. |
+| Testnet chain | `testnet` flavor on Testnet4 (started with `-testnet4`), decided December 2026. It replaces the earlier decision for testnet3. |
 | Payment URI | `elek:` for mainnet. Testnet scheme see §3. |
 | Biometric unlock | Possible, opt-in (plan §8.1) |
 
@@ -35,9 +35,9 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 | `applicationId` | `org.elektronnet.mobile` | `org.elektronnet.mobiletestnet` |
 | App name (launcher label and notification title) | Elektron | Elektron (T) |
 | Node chain argument | none (main) | `-testnet` |
-| Datadir | `files/node` | `files/node-testnet` (inside the testnet app's own private storage) |
+| Datadir | `files/node` | `files/node-testnet4` (inside the testnet app's own private storage) |
 | Own `bitcoin.conf` | yes | yes (never shared) |
-| Ports | 8333 P2P, 8332 RPC (RPC on loopback only) | 18333 P2P, 18332 RPC (RPC on loopback only) |
+| Ports | 8333 P2P, 8332 RPC (RPC on loopback only) | 48333 P2P, 48332 RPC (RPC on loopback only) |
 | Address prefix (Bech32 HRP) | `be` | `tbe` |
 | URI scheme | `elek:` | `elektest:` (recommended) |
 | Visual | default themes | permanent TESTNET bar, own icon color (design system §6) |
@@ -47,8 +47,8 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 - **MUST:** the mainnet APK contains no testnet code path that can be switched on at runtime, and vice versa. The chain is a build constant, so a user cannot be tricked into the wrong chain by a setting.
 - **MUST:** `BuildConfig.CHAIN`, the applicationId and the URI scheme are the only values that differ. Everything else is shared code, so tests on one flavor cover the other.
 - The Core is built once per ABI from the same source (§4) and serves both flavors, the chain is chosen by the start argument. The contract check covers mainnet and regtest today, a testnet case is a to-do.
-- Values verified in `elektron-net@main` (`src/kernel/chainparams.cpp`, `src/chainparamsbase.cpp`): testnet3 uses P2P port 18333, RPC port 18332, HRP `tb`, data subdirectory `testnet3`. The flavor constants live in `app/build.gradle.kts` and are exposed as `ChainConfig`.
-- **Upstream risk:** the node help text says testnet3 is deprecated and will be removed in an upcoming release, testnet4 (`-testnet4`, P2P 48333, RPC 48332, also HRP `tb`) is the successor. Because the chain is one build constant, a later switch is a change of a few values in the flavor definition. To do: add `-testnet` to the startup arguments of the contract check so that the day it disappears from `-help-debug` is a build error.
+- Values verified in `elektron-net@main` (`src/kernel/chainparams.cpp`, `src/chainparamsbase.cpp`): Testnet4 uses P2P port 48333, RPC port 48332, HRP `tbe`, data subdirectory `testnet4`. The flavor constants live in `app/build.gradle.kts` and are exposed as `ChainConfig`.
+- **Upstream note:** the node help text calls testnet3 deprecated; the testnet flavor therefore runs on Testnet4 (`-testnet4`, P2P 48333, RPC 48332, HRP `tbe`). Because the chain is one build constant, the values live in the flavor definition. To do: add `-testnet4` to the startup arguments of the contract check.
 - The HRP `tbe` differs from Bitcoin's `tb`. The testnet flavor rejects `bc`, `be`, `tb`, `bcrt` and `rbe` addresses with a specific message, and the mainnet flavor rejects `tbe` and `tb` (plan §8.5). The warning text says which network an address belongs to.
 
 ## 3. Payment URI Schemes
@@ -163,7 +163,7 @@ example: v4.0.4-m0.1.0
 
 | # | Question | Recommendation |
 |---|---|---|
-| D1 | Which testnet? | **Resolved:** `testnet` (testnet3). Watch the upstream deprecation notice (§2). |
+| D1 | Which testnet? | **Resolved:** Testnet4 (`-testnet4`), decided December 2026. |
 | D2 | Play account type: personal or organization? | Organization (company or association) avoids the closed-test waiting rule if one is available; otherwise plan 14 days of closed testing with at least 12 testers. |
 | D3 | Own signing key uploaded to Play App Signing, or Play-generated key? | Upload the own key, one fingerprint everywhere. |
 | D4 | Can F-Droid build the native part from source in its environment? | Phase 0 spike, fallback is a hash-verified source archive per release. |
