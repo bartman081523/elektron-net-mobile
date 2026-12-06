@@ -55,7 +55,7 @@ class NetworkConfigTest {
 
     @Test
     fun testnetUsesItsOwnPorts() {
-        val args = NetworkArgs.forNode(NetworkSettings(TorSettings(enabled = true), I2pSettings(enabled = true)), NetworkPorts.Testnet, 18333, listen = false)
+        val args = NetworkArgs.forNode(NetworkSettings(TorSettings(enabled = true), I2pSettings(enabled = true)), NetworkPorts.Testnet, 48333, listen = false)
         assertTrue("-torcontrol=127.0.0.1:19051" in args)
         assertTrue("-onion=127.0.0.1:19050" in args)
         assertTrue("-i2psam=127.0.0.1:17656" in args)

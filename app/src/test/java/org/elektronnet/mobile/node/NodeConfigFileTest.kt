@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NodeConfigFileTest {
-    private fun config(chain: Chain, dir: File) = NodeConfig(File("/bin/elektrond"), dir, chain, 18332, 18333)
+    private fun config(chain: Chain, dir: File) = NodeConfig(File("/bin/elektrond"), dir, chain, 48332, 48333)
 
     private fun tempDir(): File = Files.createTempDirectory("conf-test").toFile()
 
