@@ -77,7 +77,7 @@ android {
             buildConfigField("String", "CHAIN", "\"testnet\"")
             buildConfigField("String", "NODE_CHAIN_ARG", "\"-testnet\"")
             buildConfigField("String", "DATADIR_NAME", "\"node-testnet\"")
-            buildConfigField("String", "BECH32_HRP", "\"tb\"")
+            buildConfigField("String", "BECH32_HRP", "\"tbe\"")
             buildConfigField("int", "P2P_PORT", "18333")
             buildConfigField("int", "RPC_PORT", "18332")
             buildConfigField("String", "DEFAULT_THEME", "\"red\"")

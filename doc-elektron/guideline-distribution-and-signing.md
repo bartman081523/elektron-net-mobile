@@ -38,7 +38,7 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 | Datadir | `files/node` | `files/node-testnet` (inside the testnet app's own private storage) |
 | Own `bitcoin.conf` | yes | yes (never shared) |
 | Ports | 8333 P2P, 8332 RPC (RPC on loopback only) | 18333 P2P, 18332 RPC (RPC on loopback only) |
-| Address prefix (Bech32 HRP) | `be` | `tb` |
+| Address prefix (Bech32 HRP) | `be` | `tbe` |
 | URI scheme | `elek:` | `elektest:` (recommended) |
 | Visual | default themes | permanent TESTNET bar, own icon color (design system §6) |
 | Distribution | all channels | GitHub releases and direct APK. F-Droid and Play optional later. |
@@ -49,7 +49,7 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 - The Core is built once per ABI from the same source (§4) and serves both flavors, the chain is chosen by the start argument. The contract check covers mainnet and regtest today, a testnet case is a to-do.
 - Values verified in `elektron-net@main` (`src/kernel/chainparams.cpp`, `src/chainparamsbase.cpp`): testnet3 uses P2P port 18333, RPC port 18332, HRP `tb`, data subdirectory `testnet3`. The flavor constants live in `app/build.gradle.kts` and are exposed as `ChainConfig`.
 - **Upstream risk:** the node help text says testnet3 is deprecated and will be removed in an upcoming release, testnet4 (`-testnet4`, P2P 48333, RPC 48332, also HRP `tb`) is the successor. Because the chain is one build constant, a later switch is a change of a few values in the flavor definition. To do: add `-testnet` to the startup arguments of the contract check so that the day it disappears from `-help-debug` is a build error.
-- The HRP `tb` is the same as on Bitcoin testnet. The testnet flavor therefore rejects `bc`, `be` and `bcrt` addresses with a specific message, and the mainnet flavor rejects `tb` (plan §8.5). Testnet coins have no value, so a mix-up with Bitcoin testnet cannot lose money, but the warning text still says which network an address belongs to.
+- The HRP `tbe` differs from Bitcoin's `tb`. The testnet flavor rejects `bc`, `be`, `tb`, `bcrt` and `rbe` addresses with a specific message, and the mainnet flavor rejects `tbe` and `tb` (plan §8.5). The warning text says which network an address belongs to.
 
 ## 3. Payment URI Schemes
 
