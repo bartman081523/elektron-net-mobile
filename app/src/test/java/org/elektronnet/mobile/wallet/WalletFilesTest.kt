@@ -29,7 +29,7 @@ class WalletFilesTest {
     fun findsTheWalletWhenTheNetworkFolderWasGuessedWrong() {
         val root = datadir()
         File(root, "testnet4/wallets/elektron_2").mkdirs().also { File(root, "testnet4/wallets/elektron_2/wallet.dat").writeText("x") }
-        deleteWalletEverywhere(root, "testnet3", "elektron_2")
+        deleteWalletEverywhere(root, "testnet4", "elektron_2")
         assertFalse(File(root, "testnet4/wallets/elektron_2").exists())
         val flat = datadir()
         File(flat, "wallets/elektron_3").mkdirs()

@@ -13,7 +13,7 @@ class NodeConfigTest {
     @Test
     fun mainnetHasNoChainArgument() {
         val args = config(Chain.Main).arguments()
-        assertFalse(args.any { it == "-testnet" || it == "-regtest" })
+        assertFalse(args.any { it == "-testnet4" || it == "-regtest" })
         assertTrue(args.contains("-datadir=/data/node"))
         assertTrue(args.contains("-rpcbind=127.0.0.1"))
         assertTrue(args.contains("-rpcallowip=127.0.0.1"))
@@ -24,7 +24,7 @@ class NodeConfigTest {
 
     @Test
     fun testnetUsesTestnetArgument() {
-        assertTrue(config(Chain.Testnet).arguments().contains("-testnet"))
+        assertTrue(config(Chain.Testnet).arguments().contains("-testnet4"))
     }
 
     @Test

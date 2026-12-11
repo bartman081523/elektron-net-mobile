@@ -47,16 +47,16 @@ class DatadirResetTest {
     @Test
     fun removesTheChainDataOfASubdirectoryChain() {
         val dir = Files.createTempDirectory("reset-subdir").toFile()
-        File(dir, "testnet3/blocks").mkdirs()
-        File(dir, "testnet3/chainstate_snapshot").mkdirs()
-        File(dir, "testnet3/.elektron_auto_reindex_attempted").writeText("x")
-        File(dir, "testnet3/wallets/elektron").mkdirs()
-        File(dir, "testnet3/wallets/elektron/wallet.dat").writeText("secret")
+        File(dir, "testnet4/blocks").mkdirs()
+        File(dir, "testnet4/chainstate_snapshot").mkdirs()
+        File(dir, "testnet4/.elektron_auto_reindex_attempted").writeText("x")
+        File(dir, "testnet4/wallets/elektron").mkdirs()
+        File(dir, "testnet4/wallets/elektron/wallet.dat").writeText("secret")
         File(dir, "peers.dat").writeText("p")
-        val removed = DatadirReset.perform(dir, "testnet3")
-        assertEquals(setOf("peers.dat", "testnet3/blocks", "testnet3/chainstate_snapshot", "testnet3/.elektron_auto_reindex_attempted"), removed.toSet())
-        assertFalse(File(dir, "testnet3/blocks").exists())
-        assertTrue(File(dir, "testnet3/wallets/elektron/wallet.dat").isFile)
-        assertTrue(DatadirReset.perform(dir, "testnet3").isEmpty())
+        val removed = DatadirReset.perform(dir, "testnet4")
+        assertEquals(setOf("peers.dat", "testnet4/blocks", "testnet4/chainstate_snapshot", "testnet4/.elektron_auto_reindex_attempted"), removed.toSet())
+        assertFalse(File(dir, "testnet4/blocks").exists())
+        assertTrue(File(dir, "testnet4/wallets/elektron/wallet.dat").isFile)
+        assertTrue(DatadirReset.perform(dir, "testnet4").isEmpty())
     }
 }

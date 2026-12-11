@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NodeConfigFileTest {
-    private fun config(chain: Chain, dir: File) = NodeConfig(File("/bin/elektrond"), dir, chain, 18332, 18333)
+    private fun config(chain: Chain, dir: File) = NodeConfig(File("/bin/elektrond"), dir, chain, 48332, 48333)
 
     private fun tempDir(): File = Files.createTempDirectory("conf-test").toFile()
 
@@ -31,7 +31,7 @@ class NodeConfigFileTest {
     @Test
     fun keepsFileWithOwnSectionOnly() {
         val dir = tempDir()
-        val text = "# note\n[test]\nmaxconnections=8\n"
+        val text = "# note\n[testnet4]\nmaxconnections=8\n"
         File(dir, "bitcoin.conf").writeText(text)
         NodeConfigFile.ensure(config(Chain.Testnet, dir))
         assertEquals(text, File(dir, "bitcoin.conf").readText())
