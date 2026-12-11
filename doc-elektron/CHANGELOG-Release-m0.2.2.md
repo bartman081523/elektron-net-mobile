@@ -29,3 +29,8 @@ This file lists the features this release added. Corrections are not listed.
 ## Pre-releases are easy to tell apart
 
 - The launcher icon of a pre-release (package ending in `.nightly`) is amber, so it is not mistaken for the release app next to it. Pre-releases have their own package name and data, a release is never replaced by one.
+
+## Release file names
+
+- The APK of the testnet app is named `Elektron-Mobile-<version>-testnet4.apk` (before `…-testnet.apk`), so the file says which test network it runs. The release notes say Testnet4 as well.
+
