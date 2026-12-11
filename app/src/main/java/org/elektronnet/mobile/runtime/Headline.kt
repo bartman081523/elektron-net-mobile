@@ -25,7 +25,13 @@ sealed interface Headline {
             !decision.networkActive -> Paused(decision.reasons)
             status == null -> Connecting(decision.reasons)
             !status.initialBlockDownload && status.blocks >= status.headers - 1 -> Synchronized(status.blocks, status.connections)
-            else -> Syncing(status.blocks, status.headers, status.verificationProgress, status.connections)
+            else -> Syncing(status.blocks, status.headers, progress(status), status.connections)
         }
+
+        // The node's verificationprogress is a time-based estimate that already reports 1.0 while tens of
+        // thousands of blocks are still missing, so the bar would sit at 99 percent for the whole download.
+        // Blocks over headers is the honest measure; the estimate is only a fallback before headers arrive.
+        private fun progress(status: NodeStatus): Double =
+            if (status.headers > 0) (status.blocks.toDouble() / status.headers).coerceIn(0.0, 1.0) else status.verificationProgress
     }
 }

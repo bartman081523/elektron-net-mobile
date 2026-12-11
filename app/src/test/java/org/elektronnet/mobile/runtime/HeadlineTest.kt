@@ -41,9 +41,27 @@ class HeadlineTest {
 
     @Test
     fun syncingVersusSynchronized() {
-        assertEquals(Headline.Syncing(100, 500, 0.5, 7), Headline.from(decision(), NodeState.Running, status(100, 500)))
-        assertEquals(Headline.Syncing(500, 500, 0.5, 7), Headline.from(decision(), NodeState.Running, status(500, 500, ibd = true)))
+        assertEquals(Headline.Syncing(100, 500, 0.2, 7), Headline.from(decision(), NodeState.Running, status(100, 500)))
+        assertEquals(Headline.Syncing(500, 500, 1.0, 7), Headline.from(decision(), NodeState.Running, status(500, 500, ibd = true)))
         assertEquals(Headline.Synchronized(499, 7), Headline.from(decision(), NodeState.Running, status(499, 500)))
+    }
+
+    // The node reports verificationprogress 1.0 long before the last blocks arrive, which pinned the bar at
+    // 99 percent for the whole download. Progress has to follow blocks over headers.
+    @Test
+    fun progressFollowsBlocksNotTheNodeEstimate() {
+        val status = NodeStatus("main", blocks = 300_000, headers = 350_600, verificationProgress = 1.0, initialBlockDownload = true, pruned = true, pruneHeight = 197_281, connections = 5, subversion = "/Elektron/")
+        val syncing = Headline.from(decision(), NodeState.Running, status) as Headline.Syncing
+
+        assertEquals(0.855, syncing.progress, 0.001)
+    }
+
+    @Test
+    fun progressFallsBackToTheNodeEstimateBeforeHeadersArrive() {
+        val status = NodeStatus("main", blocks = 0, headers = 0, verificationProgress = 0.42, initialBlockDownload = true, pruned = true, pruneHeight = 197_281, connections = 1, subversion = "/Elektron/")
+        val syncing = Headline.from(decision(), NodeState.Running, status) as Headline.Syncing
+
+        assertEquals(0.42, syncing.progress, 0.001)
     }
 
     @Test
