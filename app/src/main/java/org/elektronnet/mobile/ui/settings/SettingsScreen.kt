@@ -224,10 +224,10 @@ private fun UnitPicker() {
         steps = AmountUnit.entries.size - 2,
     )
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        AmountUnit.entries.forEach { Text(it.symbol, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        AmountUnit.entries.forEach { Text(Amount.symbol(it), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     Text(
-        "1 ELEK = " + Amount.numberStyle.format(Amount.formatIn(shown, Amount.LEP_PER_ELEK)) + " " + shown.symbol,
+        "1 " + Amount.symbol(AmountUnit.Elek) + " = " + Amount.numberStyle.format(Amount.formatIn(shown, Amount.LEP_PER_ELEK)) + " " + Amount.symbol(shown),
         style = MaterialTheme.typography.headlineSmall,
         fontFamily = ElektronMono,
     )
@@ -431,7 +431,7 @@ private fun ThemePreview(palette: Palette, dark: Boolean) {
                 .padding(12.dp),
         ) {
             Text(stringResource(R.string.balance_label), color = tokens.muted, style = MaterialTheme.typography.bodySmall)
-            Text("12.5 ELEK", color = tokens.text, style = MaterialTheme.typography.headlineSmall)
+            Text("12.5 " + Amount.symbol(AmountUnit.Elek), color = tokens.text, style = MaterialTheme.typography.headlineSmall)
         }
         Box(
             modifier = Modifier

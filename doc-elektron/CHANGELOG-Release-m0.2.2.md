@@ -20,6 +20,10 @@ This file lists the features this release added. Corrections are not listed.
 - Testnet4 uses the address prefix `tbe` and the ports 48333 (P2P) and 48332 (RPC), with the red theme and the permanent TESTNET bar.
 - The separate testnet app (`org.elektronnet.mobiletestnet`) stays fixed on Testnet4 and offers no choice.
 
+## Units of a test network
+
+- On Testnet4 every unit carries a t in front: tELEK, tmELEK, tbit and tlep, in balances, history, Send, Receive, the unit choice and notifications, so test coins are not mistaken for real ones. Mainnet keeps ELEK, mELEK, bit and lep.
+
 ## Peers by address
 
 - Peers can be added by host name or IPv4 address (with an optional port) next to the onion and I2P addresses. Settings has a new card "Peers by address" with the list, an entry field and a remove button for each entry.

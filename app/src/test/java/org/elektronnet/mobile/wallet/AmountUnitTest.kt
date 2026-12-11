@@ -60,4 +60,23 @@ class AmountUnitTest {
         }
         assertEquals("1 ELEK", Amount.displayWithUnit(oneElek))
     }
+
+    @Test
+    fun aTestNetworkShowsItsUnitsWithATInFront() {
+        val before = Amount.prefixProvider
+        try {
+            Amount.prefixProvider = { "t" }
+            assertEquals("tELEK", Amount.symbol(AmountUnit.Elek))
+            assertEquals("tmELEK", Amount.symbol(AmountUnit.MilliElek))
+            assertEquals("tbit", Amount.symbol(AmountUnit.Bit))
+            assertEquals("tlep", Amount.symbol(AmountUnit.Lepton))
+            assertEquals("tELEK", Amount.unitSymbol())
+            Amount.prefixProvider = { "" }
+            assertEquals("ELEK", Amount.symbol(AmountUnit.Elek))
+            assertEquals("lep", Amount.symbol(AmountUnit.Lepton))
+        } finally {
+            Amount.prefixProvider = before
+        }
+    }
 }
+

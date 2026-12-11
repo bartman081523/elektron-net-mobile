@@ -19,7 +19,12 @@ object Amount {
     var styleProvider: () -> NumberStyle = { NumberStyle.forLocale(java.util.Locale.getDefault()) }
     val numberStyle: NumberStyle get() = styleProvider()
 
-    fun unitSymbol(): String = unit.symbol
+    // a test network shows its units with a t in front: tELEK, tmELEK, tbit, tlep
+    var prefixProvider: () -> String = { "" }
+
+    fun symbol(of: AmountUnit = unit): String = prefixProvider() + of.symbol
+
+    fun unitSymbol(): String = symbol()
 
     fun parse(text: String, allowComma: Boolean = false): Long? = parseIn(AmountUnit.Elek, text, allowComma)
 
@@ -46,5 +51,5 @@ object Amount {
     // for text fields, the number is read back by parse
     fun plain(lep: Long): String = formatIn(unit, lep)
 
-    fun displayWithUnit(lep: Long): String = display(lep) + " " + unit.symbol
+    fun displayWithUnit(lep: Long): String = display(lep) + " " + symbol()
 }
