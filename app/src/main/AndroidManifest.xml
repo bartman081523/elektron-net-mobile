@@ -39,13 +39,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".service.RestartActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:process=":restart"
-            android:theme="@android:style/Theme.NoDisplay" />
-
         <service
             android:name=".service.NodeService"
             android:exported="false"

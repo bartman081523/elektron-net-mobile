@@ -1,10 +1,8 @@
 package org.elektronnet.mobile
 
-import android.content.Context
 import org.elektronnet.mobile.node.NetworkPorts
 
-enum class NetworkChoice(
-    val key: String,
+enum class NetworkParams(
     val chain: String,
     val nodeChainArg: String,
     val datadirName: String,
@@ -12,35 +10,19 @@ enum class NetworkChoice(
     val p2pPort: Int,
     val rpcPort: Int,
     val uriScheme: String,
-    val prefsName: String,
     val defaultTheme: String,
     val defaultPeers: List<String>,
 ) {
-    Mainnet("mainnet", "main", "", "node", "be", 8333, 8332, "elek", "policy", "teal", emptyList()),
-    Testnet4("testnet4", "testnet", "-testnet4", "node-testnet4", "tbe", 48333, 48332, "elektest", "policy-testnet4", "red", listOf("testnet4.phtn.space")),
+    Mainnet("main", "", "node", "be", 8333, 8332, "elek", "teal", emptyList()),
+    Testnet4("testnet", "-testnet4", "node-testnet4", "tbe", 48333, 48332, "elektest", "red", listOf("testnet4.phtn.space")),
     ;
 
     val isTestnet: Boolean get() = this != Mainnet
-
-    companion object {
-        fun parse(key: String?): NetworkChoice? = entries.firstOrNull { it.key == key }
-    }
 }
 
-// The network is chosen once per process: the choice is read at start, a change is stored and the app restarts
+// The network of the app is fixed by its flavor: the mainnet app runs Mainnet, the testnet app runs Testnet4
 object ChainConfig {
-    private const val PREFS = "network_choice"
-    private const val KEY = "network"
-    private const val LEGACY_PREFS = "policy"
-
-    private val flavorNetwork: NetworkChoice = if (BuildConfig.IS_TESTNET) NetworkChoice.Testnet4 else NetworkChoice.Mainnet
-
-    // the testnet flavor stays on Testnet4, only the mainnet flavor lets the user choose
-    val selectable: Boolean = BuildConfig.NETWORK_SELECTABLE
-
-    @Volatile
-    var network: NetworkChoice = flavorNetwork
-        private set
+    val network: NetworkParams = if (BuildConfig.IS_TESTNET) NetworkParams.Testnet4 else NetworkParams.Mainnet
 
     val chain: String get() = network.chain
     val nodeChainArg: String get() = network.nodeChainArg
@@ -54,18 +36,4 @@ object ChainConfig {
     val defaultPeers: List<String> get() = network.defaultPeers
     const val ticker: String = "ELEK"
     val networkPorts: NetworkPorts get() = if (isTestnet) NetworkPorts.Testnet else NetworkPorts()
-
-    // a fixed flavor keeps the settings file it always had, a selectable one has a file per network
-    val prefsName: String get() = if (selectable) network.prefsName else LEGACY_PREFS
-
-    fun init(context: Context) {
-        network = if (selectable) stored(context) ?: NetworkChoice.Mainnet else flavorNetwork
-    }
-
-    // written at once, the caller restarts the app afterwards
-    fun choose(context: Context, choice: NetworkChoice): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, choice.key).commit()
-
-    private fun stored(context: Context): NetworkChoice? =
-        NetworkChoice.parse(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null))
 }

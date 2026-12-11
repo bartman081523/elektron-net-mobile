@@ -2,7 +2,6 @@ package org.elektronnet.mobile.ui.settings
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -16,65 +15,18 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.elektronnet.mobile.ChainConfig
-import org.elektronnet.mobile.NetworkChoice
 import org.elektronnet.mobile.R
 import org.elektronnet.mobile.node.NetworkSettings
 import org.elektronnet.mobile.node.PeerAddress
-import org.elektronnet.mobile.service.NetworkSwitch
 import org.elektronnet.mobile.service.NodeHost
 import org.elektronnet.mobile.ui.theme.ElektronMono
 import org.elektronnet.mobile.ui.tools.Hint
 
-internal fun networkLabel(choice: NetworkChoice): Int = when (choice) {
-    NetworkChoice.Mainnet -> R.string.network_mainnet
-    NetworkChoice.Testnet4 -> R.string.network_testnet4
-}
-
-internal fun networkHint(choice: NetworkChoice): Int = when (choice) {
-    NetworkChoice.Mainnet -> R.string.network_mainnet_hint
-    NetworkChoice.Testnet4 -> R.string.network_testnet4_hint
-}
-
-// The wallets, the node data and the settings of each network are kept apart, the switch restarts the app
-@Composable
-fun NetworkChoiceRows() {
-    val context = LocalContext.current
-    var pending by remember { mutableStateOf<NetworkChoice?>(null) }
-    NetworkChoice.entries.forEach { choice ->
-        ChoiceRow(ChainConfig.network == choice, { if (choice != ChainConfig.network) pending = choice }, stringResource(networkLabel(choice)), stringResource(networkHint(choice))) {}
-    }
-    pending?.let { choice ->
-        AlertDialog(
-            onDismissRequest = { pending = null },
-            title = { Text(stringResource(R.string.settings_network_confirm_title, stringResource(networkLabel(choice)))) },
-            text = { Text(stringResource(R.string.settings_network_confirm_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    pending = null
-                    NetworkSwitch.apply(context, choice)
-                }) { Text(stringResource(R.string.settings_network_switch)) }
-            },
-            dismissButton = { TextButton(onClick = { pending = null }) { Text(stringResource(R.string.action_cancel)) } },
-        )
-    }
-}
-
-@Composable
-fun NetworkChoiceCard() {
-    if (!ChainConfig.selectable) return
-    SettingsCard(R.string.settings_network_title) {
-        NetworkChoiceRows()
-        Hint(stringResource(R.string.settings_network_hint))
-    }
-}
-
-// Peers that are reached by host name or IP address. The list belongs to the user, a network only brings its default entries
+// Peers that are reached by host name or IP address. The list belongs to the user, the testnet app only brings its default entry
 @Composable
 fun ClearnetPeersCard() {
     val scope = rememberCoroutineScope()

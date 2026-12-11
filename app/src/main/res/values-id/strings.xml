@@ -849,15 +849,6 @@
     <string name="net_peer_saved">Peer disimpan. Dipakai saat node mulai.</string>
     <string name="net_peer_exists">Peer ini sudah ada di daftar.</string>
     <string name="net_peer_invalid">Ini bukan alamat peer yang valid. Gunakan nama host, alamat IPv4, alamat onion, atau alamat I2P, dengan port opsional.</string>
-    <string name="network_mainnet">Mainnet</string>
-    <string name="network_mainnet_hint">Elektron Net yang asli dengan koin asli.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">Jaringan uji dengan koin tak bernilai untuk mencoba aplikasi.</string>
-    <string name="settings_network_title">Jaringan</string>
-    <string name="settings_network_hint">Setiap jaringan punya dompet, data node, dan pengaturan sendiri. Berpindah menghentikan node dan memulai ulang aplikasi.</string>
-    <string name="settings_network_confirm_title">Pindah ke %1$s?</string>
-    <string name="settings_network_confirm_body">Node berhenti dan aplikasi dimulai ulang di jaringan lain. Dompet Anda tetap di tempatnya dan muncul lagi saat Anda kembali.</string>
-    <string name="settings_network_switch">Pindah</string>
     <string name="net_clearnet_title">Peer menurut alamat</string>
     <string name="net_clearnet_field">Nama host atau alamat IP</string>
     <string name="net_clearnet_hint">Tambahkan nama host atau alamat IPv4 node Elektron, dengan port jika bukan port standar, misalnya testnet4.phtn.space atau 203.0.113.5:48333. Aplikasi terhubung sekarang dan setiap kali dimulai. Daftar dapat diubah kapan saja.</string>

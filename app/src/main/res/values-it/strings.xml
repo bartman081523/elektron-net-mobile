@@ -849,15 +849,6 @@
     <string name="net_peer_saved">Peer salvato. Viene usato all\'avvio del nodo.</string>
     <string name="net_peer_exists">Questo peer è già nell\'elenco.</string>
     <string name="net_peer_invalid">Non è un indirizzo di peer valido. Usa un nome host, un indirizzo IPv4, un indirizzo onion o I2P, con porta facoltativa.</string>
-    <string name="network_mainnet">Mainnet</string>
-    <string name="network_mainnet_hint">La vera rete Elektron Net con monete reali.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">Una rete di prova con monete senza valore per provare l\'app.</string>
-    <string name="settings_network_title">Rete</string>
-    <string name="settings_network_hint">Ogni rete ha i propri portafogli, dati del nodo e impostazioni. Il cambio ferma il nodo e riavvia l\'app.</string>
-    <string name="settings_network_confirm_title">Passare a %1$s?</string>
-    <string name="settings_network_confirm_body">Il nodo si ferma e l\'app riparte sull\'altra rete. I tuoi portafogli restano dove sono e riappaiono quando torni indietro.</string>
-    <string name="settings_network_switch">Cambia</string>
     <string name="net_clearnet_title">Peer per indirizzo</string>
     <string name="net_clearnet_field">Nome host o indirizzo IP</string>
     <string name="net_clearnet_hint">Aggiungi il nome host o l\'indirizzo IPv4 di un nodo Elektron, con la porta se non è quella standard, per esempio testnet4.phtn.space o 203.0.113.5:48333. L\'app si collega ora e a ogni avvio. Puoi modificare l\'elenco in qualsiasi momento.</string>

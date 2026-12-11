@@ -849,15 +849,6 @@
     <string name="net_peer_saved">تم حفظ القرين. يُستخدم عند بدء العقدة.</string>
     <string name="net_peer_exists">هذا القرين موجود في القائمة بالفعل.</string>
     <string name="net_peer_invalid">هذا ليس عنوان نظير صالحا. استخدم اسم مضيف أو عنوان IPv4 أو عنوان onion أو عنوان I2P، مع منفذ اختياري.</string>
-    <string name="network_mainnet">الشبكة الرئيسية</string>
-    <string name="network_mainnet_hint">شبكة Elektron Net الحقيقية بعملات حقيقية.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">شبكة اختبار بعملات بلا قيمة لتجربة التطبيق.</string>
-    <string name="settings_network_title">الشبكة</string>
-    <string name="settings_network_hint">لكل شبكة محافظها وبيانات عقدتها وإعداداتها. التبديل يوقف العقدة ويعيد تشغيل التطبيق.</string>
-    <string name="settings_network_confirm_title">التبديل إلى %1$s؟</string>
-    <string name="settings_network_confirm_body">تتوقف العقدة ويُعاد تشغيل التطبيق على الشبكة الأخرى. تبقى محافظك كما هي وتظهر مجددا عند العودة.</string>
-    <string name="settings_network_switch">تبديل</string>
     <string name="net_clearnet_title">الأقران حسب العنوان</string>
     <string name="net_clearnet_field">اسم المضيف أو عنوان IP</string>
     <string name="net_clearnet_hint">أضف اسم المضيف أو عنوان IPv4 لعقدة Elektron، مع المنفذ إن لم يكن القياسي، مثل testnet4.phtn.space أو 203.0.113.5:48333. يتصل التطبيق الآن وعند كل تشغيل. يمكنك تعديل القائمة في أي وقت.</string>

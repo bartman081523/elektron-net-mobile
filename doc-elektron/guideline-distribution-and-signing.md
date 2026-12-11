@@ -34,7 +34,7 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 |---|---|---|
 | `applicationId` | `org.elektronnet.mobile` | `org.elektronnet.mobiletestnet` |
 | App name (launcher label and notification title) | Elektron | Elektron (T) |
-| Node chain argument | none (main), `-testnet4` when Testnet4 is chosen | `-testnet4` |
+| Node chain argument | none (main) | `-testnet4` |
 | Datadir | `files/node` | `files/node-testnet4` (inside the testnet app's own private storage) |
 | Own `bitcoin.conf` | yes | yes (never shared) |
 | Ports | 8333 P2P, 8332 RPC (RPC on loopback only) | 48333 P2P, 48332 RPC (RPC on loopback only) |
@@ -44,13 +44,12 @@ Two product flavors from one code base. The testnet flavor is named `tnet` becau
 | Distribution | all channels | GitHub releases and direct APK. F-Droid and Play optional later. |
 
 - **MUST:** the two apps can be installed side by side on one phone. They do not share data, keys, the Keystore alias or ports. Because the P2P port may clash when both nodes run, the testnet build uses the testnet port by chain and the supervisor handles a port-in-use error with a clear message.
-- **MUST:** the network is chosen once per process. The `mainnet` flavor offers Mainnet (default) and Testnet4 in Settings and on the first start. The choice is stored, the node is stopped, and the app restarts, so every part of the app reads the new network. The `tnet` flavor is fixed to Testnet4 and offers no choice.
-- **MUST:** each network keeps its own data: node folder (`files/node`, `files/node-testnet4`), settings file (`policy`, `policy-testnet4`), wallets, ports and address prefix. Switching never mixes keys or wallets of two networks. The settings file of the fixed `tnet` flavor stays `policy`, so its users keep their settings.
-- **MUST:** `BuildConfig.IS_TESTNET` and `BuildConfig.NETWORK_SELECTABLE` define the starting network and whether it can be changed. All values that depend on the network (chain, ports, prefix, URI scheme, default theme, default peers) live in `NetworkChoice` and are read through `ChainConfig`.
+- **MUST:** the mainnet APK contains no testnet code path that can be switched on at runtime, and vice versa. The chain is a build constant, so a user cannot be tricked into the wrong chain by a setting.
+- **MUST:** `BuildConfig.CHAIN`, the applicationId and the URI scheme are the only values that differ. Everything else is shared code, so tests on one flavor cover the other.
 - The Core is built once per ABI from the same source (§4) and serves both flavors, the chain is chosen by the start argument. The contract check covers mainnet and regtest today, a testnet case is a to-do.
 - Values verified in `elektron-net@main` (`src/kernel/chainparams.cpp`, `src/chainparamsbase.cpp`): Testnet4 uses P2P port 48333, RPC port 48332, HRP `tbe`, data subdirectory `testnet4`. The flavor constants live in `app/build.gradle.kts` and are exposed as `ChainConfig`.
 - **Upstream note:** the node help text calls testnet3 deprecated; the testnet flavor therefore runs on Testnet4 (`-testnet4`, P2P 48333, RPC 48332, HRP `tbe`). Because the chain is one build constant, the values live in the flavor definition. To do: add `-testnet4` to the startup arguments of the contract check.
-- Address prefixes (Bech32 HRP) of the node in `elektron-net@main` (`src/kernel/chainparams.cpp`): mainnet `be`, testnet, Testnet4 and signet `tbe`, regtest `rbe`. The node tag `v4.0.6` still has `tb` and `bcrt`, so the app and the contract check need a node built from `main` or from a newer tag. The app itself offers Mainnet and Testnet4 only. Regtest appears in the tests and in the contract check (`regtest_hrp` in `native-build/contract/contract.json`).
+- Address prefixes (Bech32 HRP) of the node in `elektron-net@main` (`src/kernel/chainparams.cpp`): mainnet `be`, testnet, Testnet4 and signet `tbe`, regtest `rbe`. The node tag `v4.0.6` still has `tb` and `bcrt`, so the app and the contract check need a node built from `main` or from a newer tag. The apps run Mainnet and Testnet4 only, regtest appears in the tests and in the contract check (`regtest_hrp` in `native-build/contract/contract.json`).
 - The HRP `tbe` differs from Bitcoin's `tb`. The testnet flavor rejects `bc`, `be`, `tb`, `bcrt` and `rbe` addresses with a specific message, and the mainnet flavor rejects `tbe` and `tb` (plan §8.5). The warning text says which network an address belongs to.
 
 ## 3. Payment URI Schemes

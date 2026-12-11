@@ -849,15 +849,6 @@
     <string name="net_peer_saved">ピアを保存しました。ノードの起動時に使われます。</string>
     <string name="net_peer_exists">このピアはすでに一覧にあります。</string>
     <string name="net_peer_invalid">有効なピアアドレスではありません。ホスト名、IPv4アドレス、onionアドレス、またはI2Pアドレスを使い、ポートは省略できます。</string>
-    <string name="network_mainnet">メインネット</string>
-    <string name="network_mainnet_hint">実際のコインを使う本物のElektron Netです。</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">アプリを試すための、価値のないコインを使うテストネットワークです。</string>
-    <string name="settings_network_title">ネットワーク</string>
-    <string name="settings_network_hint">ネットワークごとにウォレット、ノードのデータ、設定が別になります。切り替えるとノードが止まり、アプリが再起動します。</string>
-    <string name="settings_network_confirm_title">%1$s に切り替えますか？</string>
-    <string name="settings_network_confirm_body">ノードが止まり、アプリは別のネットワークで再起動します。ウォレットはそのまま残り、戻ると再び表示されます。</string>
-    <string name="settings_network_switch">切り替える</string>
     <string name="net_clearnet_title">アドレス指定のピア</string>
     <string name="net_clearnet_field">ホスト名またはIPアドレス</string>
     <string name="net_clearnet_hint">Elektronノードのホスト名またはIPv4アドレスを追加します。標準以外のポートはポート番号も付けます（例: testnet4.phtn.space、203.0.113.5:48333）。アプリは今すぐ、そして起動のたびに接続します。リストはいつでも変更できます。</string>

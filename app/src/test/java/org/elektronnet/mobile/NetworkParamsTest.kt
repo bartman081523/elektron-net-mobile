@@ -7,22 +7,21 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class NetworkChoiceTest {
+class NetworkParamsTest {
     @Test
-    fun mainnetIsTheDefaultAndKeepsItsOldFiles() {
-        val main = NetworkChoice.Mainnet
+    fun mainnetValues() {
+        val main = NetworkParams.Mainnet
         assertEquals("be", main.bech32Hrp)
         assertEquals(8333, main.p2pPort)
         assertEquals(8332, main.rpcPort)
         assertEquals("node", main.datadirName)
-        assertEquals("policy", main.prefsName)
         assertEquals("elek", main.uriScheme)
         assertTrue(main.defaultPeers.isEmpty())
     }
 
     @Test
     fun testnet4HasItsOwnHrpPortsFilesAndStartPeer() {
-        val test = NetworkChoice.Testnet4
+        val test = NetworkParams.Testnet4
         assertEquals("tbe", test.bech32Hrp)
         assertEquals(48333, test.p2pPort)
         assertEquals(48332, test.rpcPort)
@@ -33,27 +32,18 @@ class NetworkChoiceTest {
     }
 
     @Test
-    fun theNetworksNeverShareFiles() {
-        val a = NetworkChoice.Mainnet
-        val b = NetworkChoice.Testnet4
+    fun theNetworksNeverShareFilesOrPorts() {
+        val a = NetworkParams.Mainnet
+        val b = NetworkParams.Testnet4
         assertNotEquals(a.datadirName, b.datadirName)
-        assertNotEquals(a.prefsName, b.prefsName)
         assertNotEquals(a.p2pPort, b.p2pPort)
         assertNotEquals(a.rpcPort, b.rpcPort)
     }
 
     @Test
     fun theChainOfEachNetworkExistsForTheNode() {
-        NetworkChoice.entries.forEach { assertEquals(it.chain, Chain.fromBuildName(it.chain).buildName) }
-        assertEquals("-testnet4", Chain.fromBuildName(NetworkChoice.Testnet4.chain).arg)
-        assertNull(Chain.fromBuildName(NetworkChoice.Mainnet.chain).arg)
-    }
-
-    @Test
-    fun aStoredKeyIsParsedAndAnUnknownOneIsIgnored() {
-        assertEquals(NetworkChoice.Testnet4, NetworkChoice.parse("testnet4"))
-        assertEquals(NetworkChoice.Mainnet, NetworkChoice.parse("mainnet"))
-        assertNull(NetworkChoice.parse("testnet3"))
-        assertNull(NetworkChoice.parse(null))
+        NetworkParams.entries.forEach { assertEquals(it.chain, Chain.fromBuildName(it.chain).buildName) }
+        assertEquals("-testnet4", Chain.fromBuildName(NetworkParams.Testnet4.chain).arg)
+        assertNull(Chain.fromBuildName(NetworkParams.Mainnet.chain).arg)
     }
 }

@@ -87,7 +87,6 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        NetworkChoiceCard()
         SettingsCard(R.string.settings_network_battery) {
             ToggleRow(R.string.settings_mobile_data, R.string.settings_mobile_data_hint, settings.allowMetered, onAllowMetered)
             if (settings.allowMetered) {

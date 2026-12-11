@@ -849,15 +849,6 @@
     <string name="net_peer_saved">Pair enregistré. Il est utilisé au démarrage du nœud.</string>
     <string name="net_peer_exists">Ce pair est déjà dans la liste.</string>
     <string name="net_peer_invalid">Ce n\'est pas une adresse de pair valide. Utilisez un nom d\'hôte, une adresse IPv4, une adresse onion ou I2P, avec un port facultatif.</string>
-    <string name="network_mainnet">Mainnet</string>
-    <string name="network_mainnet_hint">Le vrai Elektron Net avec de vraies pièces.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">Un réseau de test avec des pièces sans valeur pour essayer l\'app.</string>
-    <string name="settings_network_title">Réseau</string>
-    <string name="settings_network_hint">Chaque réseau a ses propres portefeuilles, données de nœud et réglages. Le changement arrête le nœud et redémarre l\'app.</string>
-    <string name="settings_network_confirm_title">Passer à %1$s ?</string>
-    <string name="settings_network_confirm_body">Le nœud s\'arrête et l\'app redémarre sur l\'autre réseau. Vos portefeuilles restent en place et réapparaissent au retour.</string>
-    <string name="settings_network_switch">Changer</string>
     <string name="net_clearnet_title">Pairs par adresse</string>
     <string name="net_clearnet_field">Nom d\'hôte ou adresse IP</string>
     <string name="net_clearnet_hint">Ajoutez le nom d\'hôte ou l\'adresse IPv4 d\'un nœud Elektron, avec le port s\'il n\'est pas standard, par exemple testnet4.phtn.space ou 203.0.113.5:48333. L\'app se connecte maintenant et à chaque démarrage. Vous pouvez modifier la liste à tout moment.</string>

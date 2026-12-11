@@ -849,15 +849,6 @@
     <string name="net_peer_saved">Eş kaydedildi. Düğüm başlarken kullanılır.</string>
     <string name="net_peer_exists">Bu eş zaten listede.</string>
     <string name="net_peer_invalid">Bu geçerli bir eş adresi değil. Ana makine adı, IPv4 adresi, onion adresi veya I2P adresi kullanın, port isteğe bağlıdır.</string>
-    <string name="network_mainnet">Mainnet</string>
-    <string name="network_mainnet_hint">Gerçek coinlerle gerçek Elektron Net.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">Uygulamayı denemek için değersiz coinlerin olduğu test ağı.</string>
-    <string name="settings_network_title">Ağ</string>
-    <string name="settings_network_hint">Her ağın kendi cüzdanları, düğüm verileri ve ayarları vardır. Geçiş düğümü durdurur ve uygulamayı yeniden başlatır.</string>
-    <string name="settings_network_confirm_title">%1$s ağına geçilsin mi?</string>
-    <string name="settings_network_confirm_body">Düğüm durur ve uygulama diğer ağda yeniden başlar. Cüzdanlarınız yerinde kalır ve geri döndüğünüzde yine görünür.</string>
-    <string name="settings_network_switch">Geç</string>
     <string name="net_clearnet_title">Adresle eşler</string>
     <string name="net_clearnet_field">Ana makine adı veya IP adresi</string>
     <string name="net_clearnet_hint">Bir Elektron düğümünün ana makine adını veya IPv4 adresini ekleyin, standart port değilse portuyla birlikte, örneğin testnet4.phtn.space veya 203.0.113.5:48333. Uygulama şimdi ve her açılışta bağlanır. Listeyi istediğiniz zaman değiştirebilirsiniz.</string>

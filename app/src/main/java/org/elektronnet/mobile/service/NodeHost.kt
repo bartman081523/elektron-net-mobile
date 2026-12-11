@@ -262,12 +262,7 @@ object NodeHost {
         return store
     }
 
-    // set while the app switches the network, the service then stops and the node is not started again
-    @Volatile
-    var switching = false
-
     fun tick(): RuntimeSnapshot? {
-        if (switching) return null
         val current = runtime ?: return null
         val snapshot = current.tick()
         settings?.saveBudget(current.budget)

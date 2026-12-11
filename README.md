@@ -48,8 +48,7 @@
 - Language follows the system and can be switched in Settings to any shipped language.
 - Fifteen languages ship as drafts: English, German, Spanish, French, Italian, Chinese (Simplified), Arabic, Japanese, Korean, Hindi, Portuguese (Brazil), Russian, Turkish, Indonesian and Vietnamese. All except English await native-speaker review of the security texts before a store release.
 - Calm design without glow: five color themes (Teal, Blue, Rust, Red and Matrix), each in a dark and a light mode, one readable system font for all themes, a contrast check in CI, no artwork. The ticker is ELEK.
-- Mainnet or Testnet4 in one app: Settings and the first start offer the choice, Mainnet is the default. Each network keeps its own wallets, node data and settings, and a switch restarts the app. Testnet4 uses the address prefix `tbe`, shows its units as tELEK, tmELEK, tbit and tlep, and starts with the peer `testnet4.phtn.space`. The peer list can be edited by host name or IP address, also for Mainnet.
-- Separate testnet build (`org.elektronnet.mobiletestnet`) next to the mainnet app (`org.elektronnet.mobile`), fixed on Testnet4.
+- Separate testnet build (`org.elektronnet.mobiletestnet`) next to the mainnet app (`org.elektronnet.mobile`), fixed on Testnet4: address prefix `tbe`, units shown as tELEK, tmELEK, tbit and tlep, and the peer `testnet4.phtn.space` in the peer list. Both apps let you edit the peer list by host name or IP address.
 - Pre-release builds carry an amber icon and their own package name (`.nightly`), so they install next to the release app and never replace it.
 - English is the default language; the app follows the system language and falls back to English.
 - Lightning is not part of v1, but the wallet layer keeps a pluggable path for it.

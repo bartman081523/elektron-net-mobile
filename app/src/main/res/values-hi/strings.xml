@@ -849,15 +849,6 @@
     <string name="net_peer_saved">पीयर सहेजा गया। नोड शुरू होने पर इसका उपयोग होता है।</string>
     <string name="net_peer_exists">यह पीयर पहले से सूची में है।</string>
     <string name="net_peer_invalid">यह मान्य पीयर पता नहीं है। होस्ट नाम, IPv4 पता, onion पता या I2P पता उपयोग करें, पोर्ट वैकल्पिक है।</string>
-    <string name="network_mainnet">मेननेट</string>
-    <string name="network_mainnet_hint">असली Elektron Net, असली सिक्कों के साथ।</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">ऐप आज़माने के लिए बिना मूल्य के सिक्कों वाला टेस्ट नेटवर्क।</string>
-    <string name="settings_network_title">नेटवर्क</string>
-    <string name="settings_network_hint">हर नेटवर्क के अपने वॉलेट, नोड डेटा और सेटिंग हैं। बदलने पर नोड रुकता है और ऐप फिर से शुरू होता है।</string>
-    <string name="settings_network_confirm_title">%1$s पर जाएँ?</string>
-    <string name="settings_network_confirm_body">नोड रुकता है और ऐप दूसरे नेटवर्क पर फिर से शुरू होता है। आपके वॉलेट वहीं रहते हैं और वापस आने पर फिर दिखते हैं।</string>
-    <string name="settings_network_switch">बदलें</string>
     <string name="net_clearnet_title">पते से पीयर</string>
     <string name="net_clearnet_field">होस्ट नाम या IP पता</string>
     <string name="net_clearnet_hint">किसी Elektron नोड का होस्ट नाम या IPv4 पता जोड़ें, मानक पोर्ट न हो तो पोर्ट के साथ, जैसे testnet4.phtn.space या 203.0.113.5:48333। ऐप अभी और हर शुरुआत पर जुड़ता है। सूची कभी भी बदल सकते हैं।</string>

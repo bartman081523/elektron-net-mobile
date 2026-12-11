@@ -13,13 +13,6 @@ This file lists the features this release added. Corrections are not listed.
 
 **Status:** in preparation, branch `m0.2.2`. It continues from `m0.2.1`, the wallet version is 0.2.2.
 
-## Mainnet or Testnet4
-
-- Settings has a new card "Network" with the choice Mainnet or Testnet4. Mainnet is the default. A new installation asks on the first screen which network to start with.
-- Each network has its own wallets, node data, ports and settings, so nothing of one network shows in the other. Switching stops the node and restarts the app on the other network, a switch back shows the wallets again.
-- Testnet4 uses the address prefix `tbe` and the ports 48333 (P2P) and 48332 (RPC), with the red theme and the permanent TESTNET bar.
-- The separate testnet app (`org.elektronnet.mobiletestnet`) stays fixed on Testnet4 and offers no choice.
-
 ## Units of a test network
 
 - On Testnet4 every unit carries a t in front: tELEK, tmELEK, tbit and tlep, in balances, history, Send, Receive, the unit choice and notifications, so test coins are not mistaken for real ones. The explanations next to the unit choice (the names, the conversion table and the hint) use the same prefix. Mainnet keeps ELEK, mELEK, bit and lep.

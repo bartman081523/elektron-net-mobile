@@ -849,15 +849,6 @@
     <string name="net_peer_saved">Đã lưu peer. Sẽ được dùng khi nút khởi động.</string>
     <string name="net_peer_exists">Peer này đã có trong danh sách.</string>
     <string name="net_peer_invalid">Đây không phải địa chỉ peer hợp lệ. Dùng tên máy chủ, địa chỉ IPv4, địa chỉ onion hoặc I2P, cổng là tùy chọn.</string>
-    <string name="network_mainnet">Mainnet</string>
-    <string name="network_mainnet_hint">Elektron Net thật với coin thật.</string>
-    <string name="network_testnet4">Testnet4</string>
-    <string name="network_testnet4_hint">Mạng thử nghiệm với coin không có giá trị để dùng thử ứng dụng.</string>
-    <string name="settings_network_title">Mạng</string>
-    <string name="settings_network_hint">Mỗi mạng có ví, dữ liệu node và cài đặt riêng. Chuyển mạng sẽ dừng node và khởi động lại ứng dụng.</string>
-    <string name="settings_network_confirm_title">Chuyển sang %1$s?</string>
-    <string name="settings_network_confirm_body">Node dừng và ứng dụng khởi động lại trên mạng kia. Ví của bạn vẫn ở nguyên chỗ và hiện lại khi bạn chuyển về.</string>
-    <string name="settings_network_switch">Chuyển</string>
     <string name="net_clearnet_title">Peer theo địa chỉ</string>
     <string name="net_clearnet_field">Tên máy chủ hoặc địa chỉ IP</string>
     <string name="net_clearnet_hint">Thêm tên máy chủ hoặc địa chỉ IPv4 của một node Elektron, kèm cổng nếu không phải cổng chuẩn, ví dụ testnet4.phtn.space hoặc 203.0.113.5:48333. Ứng dụng kết nối ngay và mỗi lần khởi động. Bạn có thể đổi danh sách bất cứ lúc nào.</string>
