@@ -34,3 +34,7 @@ This file lists the features this release added. Corrections are not listed.
 
 - The APK of the testnet app is named `Elektron-Mobile-<version>-testnet4.apk` (before `…-testnet.apk`), so the file says which test network it runs. The release notes say Testnet4 as well.
 
+## Mining rewards that are not mature yet
+
+- Whoever mines to one address saw all rewards as available, because the node counts an immature reward on an address that was used before as "used". The wallet now moves those rewards to "Pending" until they have 100 confirmations, so the balance shows only coins that can be spent.
+
