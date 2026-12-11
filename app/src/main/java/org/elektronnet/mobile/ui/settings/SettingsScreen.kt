@@ -53,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.elektronnet.mobile.BuildConfig
+import org.elektronnet.mobile.ChainConfig
 import org.elektronnet.mobile.R
 import org.elektronnet.mobile.node.NodeProfile
 import org.elektronnet.mobile.policy.PolicySettings
@@ -86,6 +87,7 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        NetworkChoiceCard()
         SettingsCard(R.string.settings_network_battery) {
             ToggleRow(R.string.settings_mobile_data, R.string.settings_mobile_data_hint, settings.allowMetered, onAllowMetered)
             if (settings.allowMetered) {
@@ -117,6 +119,7 @@ fun SettingsScreen(
             ToggleRow(R.string.settings_inbound, R.string.settings_inbound_hint, settings.allowInbound) { onPolicy(settings.copy(allowInbound = it)) }
             ToggleRow(R.string.settings_serve, R.string.settings_serve_hint, settings.serveSnapshots) { onPolicy(settings.copy(serveSnapshots = it)) }
         }
+        ClearnetPeersCard()
         TorSettingsCard(settings, onPolicy)
         I2pSettingsCard(settings, onPolicy)
         SettingsCard(R.string.settings_storage) {
@@ -360,7 +363,7 @@ internal fun ToggleRow(title: Int, hint: Int, checked: Boolean, onChange: (Boole
 @Composable
 private fun AppearanceSection(ui: UiSettings, onUi: (UiSettings) -> Unit) {
     val dark = ui.dark
-    val selectedKey = ui.themeKey ?: BuildConfig.DEFAULT_THEME
+    val selectedKey = ui.themeKey ?: ChainConfig.defaultTheme
     Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.labelLarge)
     Palettes.all.forEach { palette ->
         val tokens = if (dark) palette.dark else palette.light

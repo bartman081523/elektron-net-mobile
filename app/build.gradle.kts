@@ -68,6 +68,7 @@ android {
             buildConfigField("int", "RPC_PORT", "8332")
             buildConfigField("String", "DEFAULT_THEME", "\"teal\"")
             buildConfigField("boolean", "IS_TESTNET", "false")
+            buildConfigField("boolean", "NETWORK_SELECTABLE", "true")
         }
         create("tnet") {
             dimension = "chain"
@@ -82,6 +83,7 @@ android {
             buildConfigField("int", "RPC_PORT", "48332")
             buildConfigField("String", "DEFAULT_THEME", "\"red\"")
             buildConfigField("boolean", "IS_TESTNET", "true")
+            buildConfigField("boolean", "NETWORK_SELECTABLE", "false")
         }
     }
 

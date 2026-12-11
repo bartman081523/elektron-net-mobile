@@ -130,6 +130,10 @@ fun FirstRunScreen(onAllowMetered: (Boolean) -> Unit, onFinished: () -> Unit, ad
             FirstRunStep.Welcome -> {
                 Text(stringResource(if (addWallet) R.string.add_wallet_title else R.string.fr_welcome_title), style = MaterialTheme.typography.headlineMedium)
                 Text(stringResource(if (addWallet) R.string.add_wallet_body else R.string.fr_welcome_body))
+                if (!addWallet && org.elektronnet.mobile.ChainConfig.selectable) {
+                    Text(stringResource(R.string.settings_network_title), style = MaterialTheme.typography.titleMedium)
+                    org.elektronnet.mobile.ui.settings.NetworkChoiceRows()
+                }
                 if (addWallet) {
                     androidx.compose.material3.OutlinedTextField(
                         value = walletLabel,

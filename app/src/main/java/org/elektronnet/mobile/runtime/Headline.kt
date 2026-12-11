@@ -17,14 +17,15 @@ sealed interface Headline {
     data class Crashed(val failure: NodeFailure) : Headline
 
     companion object {
-        fun from(decision: PolicyDecision, state: NodeState?, status: NodeStatus?): Headline = when {
+        // quietChain: a test network can stand still for days or be empty, so its node keeps the initial block download flag although it has all there is
+        fun from(decision: PolicyDecision, state: NodeState?, status: NodeStatus?, quietChain: Boolean = false): Headline = when {
             state is NodeState.Crashed -> Crashed(state.failure)
             state == NodeState.Stopping -> Stopping
             !decision.run || state == null || state == NodeState.Stopped -> Stopped
             state == NodeState.Starting -> Starting
             !decision.networkActive -> Paused(decision.reasons)
             status == null -> Connecting(decision.reasons)
-            !status.initialBlockDownload && status.blocks >= status.headers - 1 -> Synchronized(status.blocks, status.connections)
+            (!status.initialBlockDownload || (quietChain && status.connections > 0)) && status.blocks >= status.headers - 1 -> Synchronized(status.blocks, status.connections)
             else -> Syncing(status.blocks, status.headers, status.verificationProgress, status.connections)
         }
     }

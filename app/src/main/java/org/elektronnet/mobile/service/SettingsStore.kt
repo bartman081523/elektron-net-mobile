@@ -21,7 +21,7 @@ import org.elektronnet.mobile.policy.PolicySettings
 import org.elektronnet.mobile.policy.ScheduleWindow
 
 class SettingsStore(context: Context) {
-    private val prefs = context.getSharedPreferences("policy", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(org.elektronnet.mobile.ChainConfig.prefsName, Context.MODE_PRIVATE)
 
     init {
         if (!prefs.contains(NET_DEFAULTS_DONE)) {
@@ -89,8 +89,13 @@ class SettingsStore(context: Context) {
     }
 
     // kept apart from the network switches so saving those never overwrites a peer added meanwhile
+    // a network brings its own default peers (Testnet4 starts with its public node), once the list is saved it is the user's
     var manualPeers: List<String>
-        get() = runCatching { (Json.parse(prefs.getString(NET_PEERS, null) ?: "[]") as List<*>).mapNotNull { it as? String } }.getOrDefault(emptyList())
+        get() = if (prefs.contains(NET_PEERS)) {
+            runCatching { (Json.parse(prefs.getString(NET_PEERS, null) ?: "[]") as List<*>).mapNotNull { it as? String } }.getOrDefault(emptyList())
+        } else {
+            org.elektronnet.mobile.ChainConfig.defaultPeers
+        }
         set(value) = prefs.edit().putString(NET_PEERS, Json.stringify(value)).apply()
 
     private inline fun <reified T : Enum<T>> enumOf(name: String?, default: T): T = enumValues<T>().firstOrNull { it.name == name } ?: default
