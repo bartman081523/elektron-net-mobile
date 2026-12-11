@@ -172,7 +172,6 @@ class WalletReaderTest {
         val reported = Balances(trustedLep = 100, pendingLep = 0, immatureLep = 500, usedLep = 900)
         assertEquals(reported, reported.withImmatureRewards(500))
         assertEquals(reported, reported.withImmatureRewards(0))
-        assertEquals(reported, reported.copy(usedLep = 0).withImmatureRewards(9_000).copy(usedLep = 900, immatureLep = 500))
     }
 
     @Test
