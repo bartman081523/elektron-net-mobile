@@ -22,7 +22,7 @@ This file lists the features this release added. Corrections are not listed.
 
 ## Units of a test network
 
-- On Testnet4 every unit carries a t in front: tELEK, tmELEK, tbit and tlep, in balances, history, Send, Receive, the unit choice and notifications, so test coins are not mistaken for real ones. Mainnet keeps ELEK, mELEK, bit and lep.
+- On Testnet4 every unit carries a t in front: tELEK, tmELEK, tbit and tlep, in balances, history, Send, Receive, the unit choice and notifications, so test coins are not mistaken for real ones. The explanations next to the unit choice (the names, the conversion table and the hint) use the same prefix. Mainnet keeps ELEK, mELEK, bit and lep.
 
 ## Peers by address
 

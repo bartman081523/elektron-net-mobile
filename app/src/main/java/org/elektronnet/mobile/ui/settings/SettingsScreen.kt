@@ -211,7 +211,7 @@ private fun UnitPicker() {
     val saved = UnitState.current
     var position by remember(saved) { mutableStateOf(saved.ordinal.toFloat()) }
     val shown = AmountUnit.entries[position.roundToInt().coerceIn(0, AmountUnit.entries.lastIndex)]
-    Text(stringResource(unitLabel(shown)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    Text(stringResource(unitLabel(shown), Amount.prefixProvider()), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
     Slider(
         value = position,
         onValueChange = { position = it },
@@ -231,8 +231,8 @@ private fun UnitPicker() {
         style = MaterialTheme.typography.headlineSmall,
         fontFamily = ElektronMono,
     )
-    Text(stringResource(R.string.units_rates), fontFamily = ElektronMono, style = MaterialTheme.typography.bodySmall)
-    Hint(stringResource(R.string.units_hint))
+    Text(stringResource(R.string.units_rates, Amount.prefixProvider()), fontFamily = ElektronMono, style = MaterialTheme.typography.bodySmall)
+    Hint(Amount.withPrefix(stringResource(R.string.units_hint)))
 }
 
 private fun unitLabel(unit: AmountUnit): Int = when (unit) {

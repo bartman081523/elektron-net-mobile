@@ -26,6 +26,9 @@ object Amount {
 
     fun unitSymbol(): String = symbol()
 
+    // for texts that name the unit in words, a standalone ELEK gets the same prefix
+    fun withPrefix(text: String): String = prefixProvider().let { p -> if (p.isEmpty()) text else text.replace(Regex("\\bELEK\\b"), p + "ELEK") }
+
     fun parse(text: String, allowComma: Boolean = false): Long? = parseIn(AmountUnit.Elek, text, allowComma)
 
     fun parseIn(unit: AmountUnit, text: String, allowComma: Boolean = false): Long? {

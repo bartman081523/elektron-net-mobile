@@ -708,11 +708,11 @@
     <string name="update_available">Version %1$s is available.</string>
     <string name="update_open">Open release page</string>
     <string name="update_failed">Could not check for updates. Try again later.</string>
-    <string name="unit_elek" translatable="false">ELEK</string>
-    <string name="unit_melek" translatable="false">mELEK (milli-Elektron)</string>
-    <string name="unit_bit" translatable="false">bit (micro-Elektron)</string>
-    <string name="unit_lep" translatable="false">lepton (lep)</string>
-    <string name="units_rates" translatable="false">1 ELEK = 1,000 mELEK\n1 ELEK = 1,000,000 bit\n1 ELEK = 100,000,000 lepton</string>
+    <string name="unit_elek" translatable="false">%1$sELEK</string>
+    <string name="unit_melek" translatable="false">%1$smELEK (milli-Elektron)</string>
+    <string name="unit_bit" translatable="false">%1$sbit (micro-Elektron)</string>
+    <string name="unit_lep" translatable="false">%1$slepton (%1$slep)</string>
+    <string name="units_rates" translatable="false">1 %1$sELEK = 1,000 %1$smELEK\n1 %1$sELEK = 1,000,000 %1$sbit\n1 %1$sELEK = 100,000,000 %1$slepton</string>
     <string name="about_license" translatable="false">MIT License</string>
     <string name="about_developers" translatable="false">Elektron Net Developers\nAli Kutlusoy (X: @kutlusoy)\nMilio aka 1000io (X: @spiroflex)</string>
     <string name="history_page">Page %1$d of %2$d</string>
