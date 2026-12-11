@@ -1,8 +1,11 @@
 name: ci
 
+# Every push runs the checks, on every branch. `release.yml` starts on the
+# `workflow_run` of this workflow, so the default branch has to be covered even
+# when its name does not match a pattern: a release is only ever built from a
+# commit that passed these jobs.
 on:
   push:
-    branches: [mobilenode, main, "m[0-9]*"]
   pull_request:
 
 jobs:
@@ -24,6 +27,8 @@ jobs:
         run: bash native-build/tests/test-fetch-core.sh
       - name: Helper release tag selection
         run: bash native-build/tests/test-fetch-helpers.sh
+      - name: Release workflow contract
+        run: python3 -I tools/test-release-workflow.py
 
   app:
     runs-on: ubuntu-24.04
