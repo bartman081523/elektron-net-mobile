@@ -363,7 +363,10 @@ def check_regtest(daemon, contract):
         record(all(r["success"] for r in results), "importdescriptors for both coin types", str(results))
 
         address = node.rpc("getnewaddress", wallet="app", address_type="bech32")
-        record(address.startswith(contract["regtest_hrp"] + "1q"), "native segwit address prefix", address)
+        hrp_note = address
+        if address.startswith("bcrt1q") and contract["regtest_hrp"] != "bcrt":
+            hrp_note += " (this node still uses the Bitcoin test prefixes, the app needs a node with the Elektron ones: build against the main branch of elektron-net or a node tag newer than v4.0.6)"
+        record(address.startswith(contract["regtest_hrp"] + "1q"), "native segwit address prefix", hrp_note)
         record("/1370h/" in node.rpc("getaddressinfo", wallet="app", address=address)["desc"],
                "new addresses use coin type 1370")
         record(node.rpc("getwalletinfo", wallet="app").get("unlocked_until") == 0, "wallet is locked after import")

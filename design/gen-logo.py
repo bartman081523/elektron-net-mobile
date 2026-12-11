@@ -3,7 +3,7 @@
 
 Usage: gen-logo.py <app/src dir>
 Writes ic_launcher_foreground.xml, ic_launcher_monochrome.xml and the full-size logo_mark.xml for the mainnet colors under main/res/drawable,
-ic_stat_node.xml (notification icon) under main/res/drawable, and dark grey versions of ic_launcher_foreground.xml and logo_mark.xml under tnet/res/drawable.
+ic_stat_node.xml (notification icon) under main/res/drawable, dark grey versions of ic_launcher_foreground.xml and logo_mark.xml under tnet/res/drawable, and an amber ic_launcher_foreground.xml under nightly/res/drawable so a pre-release is told apart from a release on the home screen.
 """
 import math
 import os
@@ -19,6 +19,7 @@ SAFE_ZONE_SCALE = 0.62
 STOPS = {
     "main": ("#FF4BC2F9", "#FF1A9BF7"),
     "testnet": ("#FF6B7079", "#FF3A3E45"),
+    "nightly": ("#FFFFC95C", "#FFF59E0B"),
 }
 
 # Arial Bold "E" at 250 px, as rectangles (x0, y0, x1, y1) relative to the text origin
@@ -177,6 +178,7 @@ def main():
     write(os.path.join(root, "main", "res", "drawable", "logo_mark.xml"), foreground("main", 1.0))
     write(os.path.join(root, "tnet", "res", "drawable", "ic_launcher_foreground.xml"), foreground("testnet"))
     write(os.path.join(root, "tnet", "res", "drawable", "logo_mark.xml"), foreground("testnet", 1.0))
+    write(os.path.join(root, "nightly", "res", "drawable", "ic_launcher_foreground.xml"), foreground("nightly"))
 
 
 if __name__ == "__main__":

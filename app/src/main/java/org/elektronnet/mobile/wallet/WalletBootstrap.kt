@@ -104,8 +104,11 @@ class WalletBootstrap(
                     return RescanOutcome.Failed(if (e.code == WRONG_PASSPHRASE) BootstrapFailure.WrongPassphrase else if (e.inWarmup) BootstrapFailure.NodeNotReady else BootstrapFailure.Unknown)
                 }
             }
-            val pruneHeight = (rpc.call("getblockchaininfo", emptyList<Any?>(), null) as Map<*, *>)["pruneheight"] as? Long ?: 0L
+            val info = rpc.call("getblockchaininfo", emptyList<Any?>(), null) as Map<*, *>
+            val pruneHeight = info["pruneheight"] as? Long ?: 0L
             rpc.call("rescanblockchain", listOf(pruneHeight), walletName)
+            // a chain without blocks has no coins to find, and its node refuses the UTXO scan while it counts as downloading
+            if ((info["blocks"] as? Number)?.toLong() == 0L) return RescanOutcome.Full
             if (!supportsUtxoRescan()) return RescanOutcome.Partial
             rpc.call("rescanutxoset", emptyList<Any?>(), walletName)
             return RescanOutcome.Full
