@@ -4,6 +4,13 @@ name: ci
 # `workflow_run` of this workflow, so the default branch has to be covered even
 # when its name does not match a pattern: a release is only ever built from a
 # commit that passed these jobs.
+#
+# `checks` is cheap and runs for both events, so a pull request still gets the
+# contract tests and the version gate. `app` builds the whole Android app and
+# resolves every dependency, which is the expensive half: it runs on `push`
+# only. A pull request used to run it twice for the same commit (once for the
+# branch push, once for the pull_request event), which doubled the Maven Central
+# load on a shared runner for no extra signal — the identical build, twice.
 on:
   push:
   pull_request:
@@ -33,6 +40,10 @@ jobs:
         run: python3 -I tools/test-gradle-ci.py
 
   app:
+    # Push only: the build is the expensive half and the pull_request event would
+    # repeat it for the same commit. The release gate runs on a push anyway, so
+    # nothing that publishes ever depends on a pull_request build.
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -46,10 +57,9 @@ jobs:
       - name: Peer country database
         run: bash tools/fetch-geoip.sh
       - name: Build both flavors
-        # A Maven Central rate limit (HTTP 429) fails a shared CI runner's
-        # dependency resolution; tools/gradle-ci.sh retries instead of giving up
-        # on the first 429. See the header of that script for why a repository
-        # mirror is not the fix here.
+        # Maven Central answers a shared runner with HTTP 429 and gradle turns that
+        # into a hard failure. tools/gradle-ci.sh points the run at Google's mirror
+        # and retries; see the header of that script for why the mirror is opt-in.
         run: bash tools/gradle-ci.sh :app:assembleMainnetDebug :app:assembleTnetDebug
       - name: Unit tests and lint for both flavors
         run: bash tools/gradle-ci.sh :app:testMainnetDebugUnitTest :app:testTnetDebugUnitTest :app:lintMainnetDebug :app:lintTnetDebug
