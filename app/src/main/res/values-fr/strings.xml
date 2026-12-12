@@ -848,7 +848,10 @@
     <string name="net_peer_added">Pair ajouté, le nœud se connecte.</string>
     <string name="net_peer_saved">Pair enregistré. Il est utilisé au démarrage du nœud.</string>
     <string name="net_peer_exists">Ce pair est déjà dans la liste.</string>
-    <string name="net_peer_invalid">Ce n\'est pas une adresse Tor ou I2P valide.</string>
+    <string name="net_peer_invalid">Ce n\'est pas une adresse de pair valide. Utilisez un nom d\'hôte, une adresse IPv4, une adresse onion ou I2P, avec un port facultatif.</string>
+    <string name="net_clearnet_title">Pairs par adresse</string>
+    <string name="net_clearnet_field">Nom d\'hôte ou adresse IP</string>
+    <string name="net_clearnet_hint">Ajoutez le nom d\'hôte ou l\'adresse IPv4 d\'un nœud Elektron, avec le port s\'il n\'est pas standard, par exemple testnet4.phtn.space ou 203.0.113.5:48333. L\'app se connecte maintenant et à chaque démarrage. Vous pouvez modifier la liste à tout moment.</string>
     <string name="balance_reused">Comprend %1$s %2$s sur des adresses réutilisées.</string>
     <string name="send_reused_hint">%1$s %2$s sur des adresses réutilisées ne sont pas comptés ici. Active Paiement avancé pour les choisir.</string>
     <string name="settings_spend_reused">Dépenser automatiquement les pièces des adresses réutilisées</string>

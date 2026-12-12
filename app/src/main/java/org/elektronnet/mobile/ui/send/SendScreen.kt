@@ -340,7 +340,7 @@ fun SendScreen(initialUri: String?, onClose: () -> Unit, onDone: (String?) -> Un
                     }
                 }
                 (amountState as? AmountState.Ok)?.takeIf { !max && !inFiat && Amount.unit != AmountUnit.Elek }?.let {
-                    Text("= " + Amount.formatIn(AmountUnit.Elek, it.lep) + " " + AmountUnit.Elek.symbol, color = MaterialTheme.colorScheme.primary)
+                    Text("= " + Amount.formatIn(AmountUnit.Elek, it.lep) + " " + Amount.symbol(AmountUnit.Elek), color = MaterialTheme.colorScheme.primary)
                 }
                 (if (max) spendable else (amountState as? AmountState.Ok)?.lep)?.let { lep ->
                     if (inFiat) {
@@ -573,7 +573,7 @@ fun SendScreen(initialUri: String?, onClose: () -> Unit, onDone: (String?) -> Un
 
 @Composable
 private fun elek(lep: Long): String =
-    Amount.displayWithUnit(lep) + if (Amount.unit != AmountUnit.Elek) " (= " + Amount.formatIn(AmountUnit.Elek, lep) + " " + AmountUnit.Elek.symbol + ")" else ""
+    Amount.displayWithUnit(lep) + if (Amount.unit != AmountUnit.Elek) " (= " + Amount.formatIn(AmountUnit.Elek, lep) + " " + Amount.symbol(AmountUnit.Elek) + ")" else ""
 
 @Composable
 private fun FiatLine(lep: Long) {

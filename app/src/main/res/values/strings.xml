@@ -708,11 +708,11 @@
     <string name="update_available">Version %1$s is available.</string>
     <string name="update_open">Open release page</string>
     <string name="update_failed">Could not check for updates. Try again later.</string>
-    <string name="unit_elek" translatable="false">ELEK</string>
-    <string name="unit_melek" translatable="false">mELEK (milli-Elektron)</string>
-    <string name="unit_bit" translatable="false">bit (micro-Elektron)</string>
-    <string name="unit_lep" translatable="false">lepton (lep)</string>
-    <string name="units_rates" translatable="false">1 ELEK = 1,000 mELEK\n1 ELEK = 1,000,000 bit\n1 ELEK = 100,000,000 lepton</string>
+    <string name="unit_elek" translatable="false">%1$sELEK</string>
+    <string name="unit_melek" translatable="false">%1$smELEK (milli-Elektron)</string>
+    <string name="unit_bit" translatable="false">%1$sbit (micro-Elektron)</string>
+    <string name="unit_lep" translatable="false">%1$slepton (%1$slep)</string>
+    <string name="units_rates" translatable="false">1 %1$sELEK = 1,000 %1$smELEK\n1 %1$sELEK = 1,000,000 %1$sbit\n1 %1$sELEK = 100,000,000 %1$slepton</string>
     <string name="about_license" translatable="false">MIT License</string>
     <string name="about_developers" translatable="false">Elektron Net Developers\nAli Kutlusoy (X: @kutlusoy)\nMilio aka 1000io (X: @spiroflex)</string>
     <string name="history_page">Page %1$d of %2$d</string>
@@ -730,6 +730,11 @@
     <string name="restore_file_hint">Pick a wallet.dat backup made with this app or with the node. The wallet is added next to your others.</string>
     <string name="restore_file_done">Wallet restored. It scans for your coins in the background.</string>
     <string name="restore_file_err_file">This file could not be restored as a wallet.</string>
+    <string name="fr_restore_tab_phrase" translatable="false">Recovery phrase</string>
+    <string name="fr_restore_tab_privkey" translatable="false">Private key</string>
+    <string name="fr_restore_key_title" translatable="false">Restore from private key</string>
+    <string name="fr_restore_key_body" translatable="false">Enter a private key in WIF format. Your node will scan the network for associated coins.</string>
+    <string name="fr_restore_key_invalid" translatable="false">This is not a valid private key.</string>
     <string name="restore_pass_title">Protect the restored wallet</string>
     <string name="restore_pass_body">This backup has no passphrase. Choose one now. You need it to send coins.</string>
     <string name="restore_pass_cancel">Cancel and discard</string>
@@ -859,7 +864,10 @@
     <string name="net_peer_added">Peer added, the node is connecting.</string>
     <string name="net_peer_saved">Peer saved. It is used when the node starts.</string>
     <string name="net_peer_exists">This peer is already in the list.</string>
-    <string name="net_peer_invalid">This is not a valid address for Tor or I2P.</string>
+    <string name="net_peer_invalid">This is not a valid peer address. Use a host name, an IPv4 address, an onion address or an I2P address, with an optional port.</string>
+    <string name="net_clearnet_title">Peers by address</string>
+    <string name="net_clearnet_field">Host name or IP address</string>
+    <string name="net_clearnet_hint">Add the host name or IPv4 address of an Elektron node, with a port if it is not the standard one, for example testnet4.phtn.space or 203.0.113.5:48333. The app connects now and at every start. You can change the list at any time.</string>
     <string name="balance_reused">Includes %1$s %2$s on reused addresses.</string>
     <string name="send_reused_hint">%1$s %2$s on reused addresses are not counted here. Turn on Advanced payment to pick them.</string>
     <string name="settings_spend_reused">Spend coins on reused addresses automatically</string>

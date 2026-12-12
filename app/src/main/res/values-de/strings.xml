@@ -848,7 +848,10 @@
     <string name="net_peer_added">Peer hinzugefügt, der Node verbindet sich.</string>
     <string name="net_peer_saved">Peer gespeichert. Er wird beim Start des Nodes verwendet.</string>
     <string name="net_peer_exists">Dieser Peer steht schon in der Liste.</string>
-    <string name="net_peer_invalid">Das ist keine gültige Adresse für Tor oder I2P.</string>
+    <string name="net_peer_invalid">Das ist keine gültige Peer-Adresse. Nutze einen Hostnamen, eine IPv4-Adresse, eine Onion- oder eine I2P-Adresse, optional mit Port.</string>
+    <string name="net_clearnet_title">Peers per Adresse</string>
+    <string name="net_clearnet_field">Hostname oder IP-Adresse</string>
+    <string name="net_clearnet_hint">Gib den Hostnamen oder die IPv4-Adresse einer Elektron-Node ein, mit Port, wenn es nicht der Standardport ist, zum Beispiel testnet4.phtn.space oder 203.0.113.5:48333. Die App verbindet sich sofort und bei jedem Start. Die Liste lässt sich jederzeit ändern.</string>
     <string name="balance_reused">Enthält %1$s %2$s auf wiederverwendeten Adressen.</string>
     <string name="send_reused_hint">%1$s %2$s auf wiederverwendeten Adressen sind hier nicht mitgezählt. Schalte „Erweiterte Zahlung“ ein, um sie auszuwählen.</string>
     <string name="settings_spend_reused">Coins auf wiederverwendeten Adressen automatisch ausgeben</string>

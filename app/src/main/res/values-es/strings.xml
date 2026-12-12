@@ -848,7 +848,10 @@
     <string name="net_peer_added">Peer añadido, el nodo se está conectando.</string>
     <string name="net_peer_saved">Peer guardado. Se usa cuando el nodo arranque.</string>
     <string name="net_peer_exists">Este peer ya está en la lista.</string>
-    <string name="net_peer_invalid">No es una dirección válida de Tor o I2P.</string>
+    <string name="net_peer_invalid">No es una dirección de par válida. Usa un nombre de host, una dirección IPv4, una dirección onion o una de I2P, con puerto opcional.</string>
+    <string name="net_clearnet_title">Pares por dirección</string>
+    <string name="net_clearnet_field">Nombre de host o dirección IP</string>
+    <string name="net_clearnet_hint">Añade el nombre de host o la dirección IPv4 de un nodo Elektron, con puerto si no es el estándar, por ejemplo testnet4.phtn.space o 203.0.113.5:48333. La app se conecta ahora y en cada inicio. Puedes cambiar la lista cuando quieras.</string>
     <string name="balance_reused">Incluye %1$s %2$s en direcciones reutilizadas.</string>
     <string name="send_reused_hint">%1$s %2$s en direcciones reutilizadas no se cuentan aquí. Activa Pago avanzado para elegirlos.</string>
     <string name="settings_spend_reused">Gastar automáticamente monedas en direcciones reutilizadas</string>

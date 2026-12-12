@@ -848,7 +848,10 @@
     <string name="net_peer_added">Eş eklendi, düğüm bağlanıyor.</string>
     <string name="net_peer_saved">Eş kaydedildi. Düğüm başlarken kullanılır.</string>
     <string name="net_peer_exists">Bu eş zaten listede.</string>
-    <string name="net_peer_invalid">Bu geçerli bir Tor veya I2P adresi değil.</string>
+    <string name="net_peer_invalid">Bu geçerli bir eş adresi değil. Ana makine adı, IPv4 adresi, onion adresi veya I2P adresi kullanın, port isteğe bağlıdır.</string>
+    <string name="net_clearnet_title">Adresle eşler</string>
+    <string name="net_clearnet_field">Ana makine adı veya IP adresi</string>
+    <string name="net_clearnet_hint">Bir Elektron düğümünün ana makine adını veya IPv4 adresini ekleyin, standart port değilse portuyla birlikte, örneğin testnet4.phtn.space veya 203.0.113.5:48333. Uygulama şimdi ve her açılışta bağlanır. Listeyi istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="balance_reused">Yeniden kullanılan adreslerdeki %1$s %2$s dahildir.</string>
     <string name="send_reused_hint">Yeniden kullanılan adreslerdeki %1$s %2$s burada sayılmaz. Seçmek için Gelişmiş ödemeyi açın.</string>
     <string name="settings_spend_reused">Yeniden kullanılan adreslerdeki coinleri otomatik harca</string>

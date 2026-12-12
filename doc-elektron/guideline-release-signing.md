@@ -128,7 +128,7 @@ Google is introducing a verification of developers for apps installed on certifi
 - The snippet is stored in `app/src/main/assets/adi-registration.properties` of this repository. The file name is fixed, and the content is the snippet that the console shows. Both flavors share the `assets` folder, so one file covers both package names when the console shows the same snippet for both. If the snippets differ, keep the mainnet snippet in `app/src/main/assets/` and put the testnet snippet in `app/src/tnet/assets/adi-registration.properties`, which replaces it for the testnet build.
 - Any release APK built by the `release` workflow contains the file and is signed with the release key, so the APK of a normal release can be uploaded in the console under "Upload". Android checks the signature and registers the ownership.
 - The snippet identifies the account and is not a secret. Whether the file may be removed again after the registration is not stated on the Google page, so it stays in the repository.
-- When the console shows an upload dialog for the second package name, upload the testnet APK of the same release.
+- When the console shows an upload dialog for the second package name, upload the Testnet4 APK of the same release.
 
 ## 6. Checklist
 

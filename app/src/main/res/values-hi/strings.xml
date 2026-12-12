@@ -848,7 +848,10 @@
     <string name="net_peer_added">पीयर जोड़ा गया, नोड जुड़ रहा है।</string>
     <string name="net_peer_saved">पीयर सहेजा गया। नोड शुरू होने पर इसका उपयोग होता है।</string>
     <string name="net_peer_exists">यह पीयर पहले से सूची में है।</string>
-    <string name="net_peer_invalid">यह मान्य Tor या I2P पता नहीं है।</string>
+    <string name="net_peer_invalid">यह मान्य पीयर पता नहीं है। होस्ट नाम, IPv4 पता, onion पता या I2P पता उपयोग करें, पोर्ट वैकल्पिक है।</string>
+    <string name="net_clearnet_title">पते से पीयर</string>
+    <string name="net_clearnet_field">होस्ट नाम या IP पता</string>
+    <string name="net_clearnet_hint">किसी Elektron नोड का होस्ट नाम या IPv4 पता जोड़ें, मानक पोर्ट न हो तो पोर्ट के साथ, जैसे testnet4.phtn.space या 203.0.113.5:48333। ऐप अभी और हर शुरुआत पर जुड़ता है। सूची कभी भी बदल सकते हैं।</string>
     <string name="balance_reused">दोबारा उपयोग किए गए पतों पर %1$s %2$s शामिल हैं।</string>
     <string name="send_reused_hint">दोबारा उपयोग किए गए पतों पर %1$s %2$s यहाँ नहीं गिने गए हैं। इन्हें चुनने के लिए उन्नत भुगतान चालू करें।</string>
     <string name="settings_spend_reused">दोबारा उपयोग किए गए पतों के सिक्के अपने आप खर्च करें</string>
