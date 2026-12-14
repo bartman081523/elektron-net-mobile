@@ -38,3 +38,13 @@ This file lists the features this release added. Corrections are not listed.
 
 - Whoever mines to one address saw all rewards as available, because the node counts an immature reward on an address that was used before as "used". The wallet now moves those rewards to "Pending" until they have 100 confirmations, so the balance shows only coins that can be spent.
 
+
+
+## Prepare a payment without a network
+
+- While the node runs without a network (no connection, paused or switched to offline), Send is no longer blocked. The payment is created as a payment file (PSBT) and signed with the wallet if wanted, because it cannot be sent yet. The result screen shows the file as text and as a QR code (also animated), with Copy and Share, and lists recipient, amount, fee and total of the prepared payment next to it. The file can be saved, and sent later from the PSBT tool when the node has a network, or from another device.
+- The screen says that the coins shown are the state of the last synchronization and may have been spent elsewhere since. Fee suggestions fall back to the lowest fee the node accepts when no estimate is available, and a custom fee rate stays possible under "Advanced payment".
+- A wallet that received many small payments on one reused address (for example mining rewards) no longer fails to prepare a payment: only the fewest coins of such an address that cover the amount are used, at most 100, otherwise normal coin selection applies. If a payment still fails for a reason the app has no words for, the reason the node gave is shown under the message.
+- The option to only create a PSBT (signed with the wallet key or unsigned, for handing to another person or device) now appears on the first Send screen as soon as "Advanced payment" is switched on, instead of on the review screen.
+- The PSBT tool shows the reason the node gave under a failure the app has no words for, for example when broadcasting a payment file is refused.
+- A payment that was sent while the node had no peers is announced again to the network as soon as the node is synchronized and has peers, and then every ten minutes while it is still unconfirmed. Before, it stayed in the local mempool of the node and never reached other nodes.

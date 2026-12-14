@@ -114,4 +114,43 @@ class WifRecoveryTest {
         assertTrue(setup.hasRescanPassphrase)
         assertTrue(calls.contains("createwallet"))
     }
+
+    @Test
+    fun recoverPrivateKeyImportsWithNowTimestamp() {
+        val timestamps = mutableListOf<Any?>()
+        val rpc = WalletRpc { method, params, _ ->
+            when (method) {
+                "createwallet" -> Json.parse("""{"name":"elektron"}""")
+                "walletpassphrase" -> null
+                "getdescriptorinfo" -> {
+                    val pMap = params as? Map<*, *>
+                    val desc = (pMap?.get("descriptor") as? String) ?: ""
+                    Json.parse("""{"checksum":"abcd1234","descriptor":"$desc#abcd1234"}""")
+                }
+                "importdescriptors" -> {
+                    val requests = ((params as? List<*>)?.firstOrNull() as? List<*>)
+                    requests?.forEach { req -> timestamps += (req as? Map<*, *>)?.get("timestamp") }
+                    Json.parse("""[{"success":true},{"success":true}]""")
+                }
+                "walletlock" -> null
+                else -> null
+            }
+        }
+        val bootstrap = WalletBootstrap(rpc, bip39, testnet = false, removeWalletFiles = {})
+        val result = bootstrap.recoverPrivateKey(mainnetCompressed, pass)
+        assertTrue(result is BootstrapResult.Created)
+        assertEquals(listOf("now", "now"), timestamps)
+    }
+
+    @Test
+    fun rejects2faElectrumSeedInBootstrap() {
+        val calls = mutableListOf<String>()
+        val rpc = WalletRpc { method, _, _ -> calls += method; null }
+        val twoFaWords = Bip39.parse("abandon ability able about above absent absorb abstract abuse access accident word4674")
+        val bootstrap = WalletBootstrap(rpc, bip39, testnet = false, removeWalletFiles = {})
+        val result = bootstrap.recover(twoFaWords, pass)
+        assertTrue(result is BootstrapResult.Failed)
+        assertEquals(BootstrapFailure.InvalidPhrase, (result as BootstrapResult.Failed).reason)
+        assertTrue(calls.isEmpty())
+    }
 }

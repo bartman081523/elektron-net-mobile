@@ -39,6 +39,7 @@ class WalletRestoreTest {
                 "getblockchaininfo" -> Json.parse("""{"pruneheight":0}""")
                 "rescanblockchain" -> null
                 "rescanutxoset" -> null
+                "walletlock" -> null
                 else -> throw RpcException(-1, "unknown $method")
             }
         }
@@ -117,6 +118,72 @@ class WalletRestoreTest {
         val result = restore.restore(temp, "existing_wallet")
         assertTrue(result is RestoreResult.Failed)
         assertEquals(RestoreFailure.NameTaken, (result as RestoreResult.Failed).reason)
+        temp.delete()
+    }
+
+    @Test
+    fun restoresElectrumWithNowTimestampAndRelocksWallet() {
+        val temp = File.createTempFile("electrum_now", ".dat").apply {
+            writeText(BIE1_VECTOR)
+            deleteOnExit()
+        }
+        val fake = FakeRpc()
+        val restore = WalletRestore(fake.rpc, testnet = false) {}
+        val result = restore.restore(temp, "elektron_now", "testpassword123")
+        assertTrue(result is RestoreResult.Restored)
+        assertTrue(fake.calls.contains("walletlock"))
+        val requests = ((fake.importParams.single() as List<*>).single() as List<*>)
+        assertTrue(requests.isNotEmpty())
+        assertTrue(requests.all { (it as Map<*, *>)["timestamp"] == "now" })
+        temp.delete()
+    }
+
+    @Test
+    fun plaintextJsonWithUseEncryptionRequiresPassphraseAndRejectsEmptyPassword() {
+        val encryptedSeedJson = """{"wallet_type":"standard","use_encryption":true,"keystore":{"seed":"c29tZV9jaXBoZXJ0ZXh0","seed_type":"segwit"}}"""
+        val temp = File.createTempFile("electrum_json_enc", ".dat").apply {
+            writeText(encryptedSeedJson)
+            deleteOnExit()
+        }
+        val fake = FakeRpc()
+        val restore = WalletRestore(fake.rpc, testnet = false) {}
+        val needsPass = restore.restore(temp, "elektron_json_enc", null)
+        assertTrue(needsPass is RestoreResult.NeedsPassphrase)
+        val emptyPass = restore.restore(temp, "elektron_json_enc", "")
+        assertTrue(emptyPass is RestoreResult.Failed)
+        assertEquals(RestoreFailure.IncorrectPassphrase, (emptyPass as RestoreResult.Failed).reason)
+        temp.delete()
+    }
+
+    @Test
+    fun shortPassphraseDoesNotCreateWeaklyEncryptedCoreWallet() {
+        val plainJson = """{"wallet_type":"standard","use_encryption":false,"keystore":{"seed":"unlock bitter quit enjoy pool enrich color awful taxi swarm general buffalo","seed_type":"segwit"}}"""
+        val temp = File.createTempFile("electrum_weak", ".dat").apply {
+            writeText(plainJson)
+            deleteOnExit()
+        }
+        val fake = FakeRpc()
+        val restore = WalletRestore(fake.rpc, testnet = false) {}
+        val result = restore.restore(temp, "elektron_weak", "short")
+        assertTrue(result is RestoreResult.Restored)
+        assertEquals(false, (result as RestoreResult.Restored).encrypted)
+        assertEquals(false, fake.createParams.single().containsKey("passphrase"))
+        temp.delete()
+    }
+
+    @Test
+    fun rejects2faElectrumWalletImport() {
+        val twoFaJson = """{"wallet_type":"standard","use_encryption":false,"keystore":{"seed":"abandon ability able about above absent absorb abstract abuse access accident word4674","seed_type":"2fa"}}"""
+        val temp = File.createTempFile("electrum_2fa", ".dat").apply {
+            writeText(twoFaJson)
+            deleteOnExit()
+        }
+        val fake = FakeRpc()
+        val restore = WalletRestore(fake.rpc, testnet = false) {}
+        val result = restore.restore(temp, "elektron_2fa")
+        assertTrue(result is RestoreResult.Failed)
+        assertEquals(RestoreFailure.InvalidFile, (result as RestoreResult.Failed).reason)
+        assertTrue(!fake.calls.contains("createwallet"))
         temp.delete()
     }
 }
