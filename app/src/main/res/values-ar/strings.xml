@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">توقفت عقدتك بشكل غير متوقع.</string>
     <string name="note_problem_chainstate">لا يمكن استرداد بيانات السلسلة في عقدتك تلقائيا. استخدم إعادة ضبط بيانات السلسلة في تبويب العقدة.</string>
     <string name="send_needs_sync">الإرسال يحتاج إلى عقدة متزامنة. افتح تبويب العقدة لمتابعة التقدم.</string>
+    <string name="send_offline_note">لا توجد شبكة. يمكنك مع ذلك تجهيز دفعة: تُنشأ كملف دفع (PSBT) وتُوقَّع بهذه المحفظة إن شئت وتُرسل لاحقا. العملات المعروضة هي حالة آخر مزامنة وقد تكون أُنفقت في مكان آخر منذ ذلك الحين.</string>
     <string name="history_empty">لا توجد دفعات بعد. اضغط استلام للحصول على أول عنوان لك.</string>
     <string name="history_limit">الدفعات الأقدم من نحو 137 يومًا غير مخزنة على الشبكة.</string>
     <string name="node_title_up_to_date">عقدتك محدثة.</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">تمت إضافة القرين، والعقدة تتصل.</string>
     <string name="net_peer_saved">تم حفظ القرين. يُستخدم عند بدء العقدة.</string>
     <string name="net_peer_exists">هذا القرين موجود في القائمة بالفعل.</string>
-    <string name="net_peer_invalid">هذا ليس عنوان Tor أو I2P صالحًا.</string>
+    <string name="net_peer_invalid">هذا ليس عنوان نظير صالحا. استخدم اسم مضيف أو عنوان IPv4 أو عنوان onion أو عنوان I2P، مع منفذ اختياري.</string>
+    <string name="net_clearnet_title">الأقران حسب العنوان</string>
+    <string name="net_clearnet_field">اسم المضيف أو عنوان IP</string>
+    <string name="net_clearnet_hint">أضف اسم المضيف أو عنوان IPv4 لعقدة Elektron، مع المنفذ إن لم يكن القياسي، مثل testnet4.phtn.space أو 203.0.113.5:48333. يتصل التطبيق الآن وعند كل تشغيل. يمكنك تعديل القائمة في أي وقت.</string>
     <string name="balance_reused">يشمل %1$s %2$s على عناوين أُعيد استخدامها.</string>
     <string name="send_reused_hint">لا يُحتسب هنا %1$s %2$s على عناوين أُعيد استخدامها. فعّل الدفع المتقدم لاختيارها.</string>
     <string name="settings_spend_reused">إنفاق العملات على العناوين المعاد استخدامها تلقائيًا</string>

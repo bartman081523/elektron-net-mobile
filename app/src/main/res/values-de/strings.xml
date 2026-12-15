@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">Deine Node wurde unerwartet beendet.</string>
     <string name="note_problem_chainstate">Die Chain-Daten deiner Node lassen sich nicht selbst wiederherstellen. Nutze Chain-Daten zurücksetzen im Tab Node.</string>
     <string name="send_needs_sync">Zum Senden muss die Node synchron sein. Öffne den Tab Node, um den Fortschritt zu sehen.</string>
+    <string name="send_offline_note">Kein Netz. Du kannst trotzdem eine Zahlung vorbereiten: Sie wird als Zahlungsdatei (PSBT) erstellt, auf Wunsch mit dieser Wallet signiert und später gesendet. Die gezeigten Coins sind der Stand der letzten Synchronisation und können seitdem woanders ausgegeben worden sein.</string>
     <string name="history_empty">Noch keine Zahlungen. Tippe auf Empfangen, um deine erste Adresse zu erhalten.</string>
     <string name="history_limit">Zahlungen, die älter als etwa 137 Tage sind, werden im Netzwerk nicht gespeichert.</string>
     <string name="node_title_up_to_date">Deine Node ist synchron.</string>
@@ -245,7 +246,7 @@
     <string name="tx_open_explorer">Im Explorer öffnen</string>
     <string name="settings_security">Sicherheit</string>
     <string name="settings_biometric">App sperren</string>
-    <string name="settings_biometric_hint">Beim Öffnen Fingerabdruck, Gesicht oder Sperre abfragen. Senden braucht weiter die Passphrase.</string>
+    <string name="settings_biometric_hint">Beim Öffnen Fingerabdruck oder Gesicht abfragen. Eine Bildschirmsperre wird nur auf Geräten ohne Sensor verwendet. Senden braucht weiter die Passphrase.</string>
     <string name="lock_title">Elektron ist gesperrt</string>
     <string name="lock_unlock">Entsperren</string>
     <string name="lock_prompt">Elektron entsperren</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">Peer hinzugefügt, der Node verbindet sich.</string>
     <string name="net_peer_saved">Peer gespeichert. Er wird beim Start des Nodes verwendet.</string>
     <string name="net_peer_exists">Dieser Peer steht schon in der Liste.</string>
-    <string name="net_peer_invalid">Das ist keine gültige Adresse für Tor oder I2P.</string>
+    <string name="net_peer_invalid">Das ist keine gültige Peer-Adresse. Nutze einen Hostnamen, eine IPv4-Adresse, eine Onion- oder eine I2P-Adresse, optional mit Port.</string>
+    <string name="net_clearnet_title">Peers per Adresse</string>
+    <string name="net_clearnet_field">Hostname oder IP-Adresse</string>
+    <string name="net_clearnet_hint">Gib den Hostnamen oder die IPv4-Adresse einer Elektron-Node ein, mit Port, wenn es nicht der Standardport ist, zum Beispiel testnet4.phtn.space oder 203.0.113.5:48333. Die App verbindet sich sofort und bei jedem Start. Die Liste lässt sich jederzeit ändern.</string>
     <string name="balance_reused">Enthält %1$s %2$s auf wiederverwendeten Adressen.</string>
     <string name="send_reused_hint">%1$s %2$s auf wiederverwendeten Adressen sind hier nicht mitgezählt. Schalte „Erweiterte Zahlung“ ein, um sie auszuwählen.</string>
     <string name="settings_spend_reused">Coins auf wiederverwendeten Adressen automatisch ausgeben</string>

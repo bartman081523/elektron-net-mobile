@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">Нода неожиданно остановилась.</string>
     <string name="note_problem_chainstate">Данные цепочки ноды не удаётся восстановить автоматически. Используйте сброс данных цепочки на вкладке Нода.</string>
     <string name="send_needs_sync">Для отправки нужна синхронизированная нода. Откройте вкладку «Нода», чтобы увидеть прогресс.</string>
+    <string name="send_offline_note">Нет сети. Платёж всё равно можно подготовить: он создаётся как файл платежа (PSBT), при желании подписывается этим кошельком и отправляется позже. Показанные монеты соответствуют последней синхронизации и могли быть потрачены в другом месте.</string>
     <string name="history_empty">Платежей пока нет. Нажмите «Получить», чтобы узнать свой первый адрес.</string>
     <string name="history_limit">Платежи старше примерно 137 дней не хранятся в сети.</string>
     <string name="node_title_up_to_date">Ваша нода синхронизирована.</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">Пир добавлен, узел подключается.</string>
     <string name="net_peer_saved">Пир сохранён. Он используется при запуске узла.</string>
     <string name="net_peer_exists">Этот пир уже в списке.</string>
-    <string name="net_peer_invalid">Это неверный адрес Tor или I2P.</string>
+    <string name="net_peer_invalid">Это не корректный адрес пира. Используйте имя хоста, адрес IPv4, адрес onion или I2P, порт необязателен.</string>
+    <string name="net_clearnet_title">Пиры по адресу</string>
+    <string name="net_clearnet_field">Имя хоста или IP-адрес</string>
+    <string name="net_clearnet_hint">Добавьте имя хоста или адрес IPv4 ноды Elektron, с портом, если он не стандартный, например testnet4.phtn.space или 203.0.113.5:48333. Приложение подключается сразу и при каждом запуске. Список можно менять в любое время.</string>
     <string name="balance_reused">Включает %1$s %2$s на повторно использованных адресах.</string>
     <string name="send_reused_hint">%1$s %2$s на повторно использованных адресах здесь не учитываются. Включите «Расширенный платёж», чтобы выбрать их.</string>
     <string name="settings_spend_reused">Автоматически тратить монеты на повторно использованных адресах</string>

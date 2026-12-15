@@ -53,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.elektronnet.mobile.BuildConfig
+import org.elektronnet.mobile.ChainConfig
 import org.elektronnet.mobile.R
 import org.elektronnet.mobile.node.NodeProfile
 import org.elektronnet.mobile.policy.PolicySettings
@@ -117,6 +118,7 @@ fun SettingsScreen(
             ToggleRow(R.string.settings_inbound, R.string.settings_inbound_hint, settings.allowInbound) { onPolicy(settings.copy(allowInbound = it)) }
             ToggleRow(R.string.settings_serve, R.string.settings_serve_hint, settings.serveSnapshots) { onPolicy(settings.copy(serveSnapshots = it)) }
         }
+        ClearnetPeersCard()
         TorSettingsCard(settings, onPolicy)
         I2pSettingsCard(settings, onPolicy)
         SettingsCard(R.string.settings_storage) {
@@ -208,7 +210,7 @@ private fun UnitPicker() {
     val saved = UnitState.current
     var position by remember(saved) { mutableStateOf(saved.ordinal.toFloat()) }
     val shown = AmountUnit.entries[position.roundToInt().coerceIn(0, AmountUnit.entries.lastIndex)]
-    Text(stringResource(unitLabel(shown)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    Text(stringResource(unitLabel(shown), Amount.prefixProvider()), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
     Slider(
         value = position,
         onValueChange = { position = it },
@@ -221,15 +223,15 @@ private fun UnitPicker() {
         steps = AmountUnit.entries.size - 2,
     )
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        AmountUnit.entries.forEach { Text(it.symbol, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        AmountUnit.entries.forEach { Text(Amount.symbol(it), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     Text(
-        "1 ELEK = " + Amount.numberStyle.format(Amount.formatIn(shown, Amount.LEP_PER_ELEK)) + " " + shown.symbol,
+        "1 " + Amount.symbol(AmountUnit.Elek) + " = " + Amount.numberStyle.format(Amount.formatIn(shown, Amount.LEP_PER_ELEK)) + " " + Amount.symbol(shown),
         style = MaterialTheme.typography.headlineSmall,
         fontFamily = ElektronMono,
     )
-    Text(stringResource(R.string.units_rates), fontFamily = ElektronMono, style = MaterialTheme.typography.bodySmall)
-    Hint(stringResource(R.string.units_hint))
+    Text(stringResource(R.string.units_rates, Amount.prefixProvider()), fontFamily = ElektronMono, style = MaterialTheme.typography.bodySmall)
+    Hint(Amount.withPrefix(stringResource(R.string.units_hint)))
 }
 
 private fun unitLabel(unit: AmountUnit): Int = when (unit) {
@@ -360,7 +362,7 @@ internal fun ToggleRow(title: Int, hint: Int, checked: Boolean, onChange: (Boole
 @Composable
 private fun AppearanceSection(ui: UiSettings, onUi: (UiSettings) -> Unit) {
     val dark = ui.dark
-    val selectedKey = ui.themeKey ?: BuildConfig.DEFAULT_THEME
+    val selectedKey = ui.themeKey ?: ChainConfig.defaultTheme
     Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.labelLarge)
     Palettes.all.forEach { palette ->
         val tokens = if (dark) palette.dark else palette.light
@@ -428,7 +430,7 @@ private fun ThemePreview(palette: Palette, dark: Boolean) {
                 .padding(12.dp),
         ) {
             Text(stringResource(R.string.balance_label), color = tokens.muted, style = MaterialTheme.typography.bodySmall)
-            Text("12.5 ELEK", color = tokens.text, style = MaterialTheme.typography.headlineSmall)
+            Text("12.5 " + Amount.symbol(AmountUnit.Elek), color = tokens.text, style = MaterialTheme.typography.headlineSmall)
         }
         Box(
             modifier = Modifier

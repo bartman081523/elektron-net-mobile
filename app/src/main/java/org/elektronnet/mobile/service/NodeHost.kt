@@ -37,6 +37,7 @@ import org.elektronnet.mobile.wallet.asWalletRpc
 
 object NodeHost {
     private const val SCAN_TIMEOUT_MS = 900_000
+    private const val REBROADCAST_INTERVAL_MS = 600_000L
     private const val REMOVE_TIMEOUT_MS = 130_000
 
     @Volatile
@@ -54,6 +55,8 @@ object NodeHost {
         private set
 
     var networkPorts: org.elektronnet.mobile.node.NetworkPorts = ChainConfig.networkPorts
+        private set
+    var nodePorts: org.elektronnet.mobile.node.NodePorts = org.elektronnet.mobile.node.NodePorts(ChainConfig.rpcPort, ChainConfig.p2pPort)
         private set
     private var datadir: File? = null
     private var appContext: Context? = null
@@ -101,10 +104,16 @@ object NodeHost {
         val supervisor = runningSupervisor() ?: return null
         val reg = registry ?: return null
         val rpc = supervisor.rpc.asWalletRpc()
+        val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk().orEmpty().toSet()
+        if (setupStatus == SetupStatus.NeedsRescan && walletSetup.walletName !in onDisk) {
+            walletSetup.cancel()
+            setupStatus = SetupStatus.None
+            settings?.rescanPending = false
+        }
         val busy = if (setupStatus != SetupStatus.None) setOf(walletSetup.walletName) else emptySet()
         val reconciler = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg) { busy + removing }
         val result = reconciler.reconcile(adopt = true) ?: return null
-        walletNamesOnDisk = reconciler.namesOnDisk().orEmpty().toSet()
+        walletNamesOnDisk = onDisk
         if (reg.wallets().isNotEmpty()) markWalletReady(true)
         refreshWallets()
         return result
@@ -210,12 +219,18 @@ object NodeHost {
         registry = reg
         refreshWallets()
         if (store.walletReady() && store.rescanPending) {
-            walletSetup.markRescanPending(store.rescanWallet)
-            // a watch-only wallet has no passphrase to ask for
-            if (isWatchOnly(store.rescanWallet)) walletSetup.resumeRescan("")
-            setupStatus = walletSetup.status
+            val valid = reg.wallets().any { it.name == store.rescanWallet }
+            if (valid) {
+                walletSetup.markRescanPending(store.rescanWallet)
+                // a watch-only wallet has no passphrase to ask for
+                if (isWatchOnly(store.rescanWallet)) walletSetup.resumeRescan("")
+                setupStatus = walletSetup.status
+            } else {
+                store.rescanPending = false
+            }
         }
         networkPorts = ChainConfig.networkPorts.resolved()
+        nodePorts = networkPorts.resolveNodePorts(ChainConfig.rpcPort, ChainConfig.p2pPort)
         val datadir = File(app.filesDir, ChainConfig.datadirName)
         datadir.mkdirs()
         this.datadir = datadir
@@ -223,8 +238,8 @@ object NodeHost {
             binary = File(app.applicationInfo.nativeLibraryDir, "libelektrond.so"),
             datadir = datadir,
             chain = Chain.fromBuildName(ChainConfig.chain),
-            rpcPort = ChainConfig.rpcPort,
-            p2pPort = ChainConfig.p2pPort,
+            rpcPort = nodePorts.rpc,
+            p2pPort = nodePorts.p2p,
             fastprune = store.fastprune(),
             homeDir = app.filesDir,
             network = store.loadNetwork(),
@@ -252,6 +267,7 @@ object NodeHost {
         org.elektronnet.mobile.ui.theme.UnitState.current = store.amountUnit
         org.elektronnet.mobile.ui.theme.FiatState.load(store.fiat)
         org.elektronnet.mobile.wallet.Amount.unitProvider = { org.elektronnet.mobile.ui.theme.UnitState.current }
+        org.elektronnet.mobile.wallet.Amount.prefixProvider = { if (ChainConfig.isTestnet) "t" else "" }
         org.elektronnet.mobile.ui.theme.NumberState.grouping = store.numberGrouping
         org.elektronnet.mobile.ui.theme.NumberState.groupChoice = org.elektronnet.mobile.wallet.SeparatorChoice.of(store.numberGroupChar)
         org.elektronnet.mobile.ui.theme.NumberState.decimalChoice = org.elektronnet.mobile.wallet.SeparatorChoice.of(store.numberDecimalChar)
@@ -303,6 +319,9 @@ object NodeHost {
     @Volatile
     private var maintenanceRunning = false
 
+    @Volatile
+    private var lastRebroadcast = 0L
+
     private val pendingCoinRefresh = java.util.Collections.synchronizedSet(linkedSetOf<String>())
 
     var restoreNotice: String? by mutableStateOf(null)
@@ -313,17 +332,24 @@ object NodeHost {
         val synced = snapshot.headline is org.elektronnet.mobile.runtime.Headline.Synchronized
         val reconcileNeeded = reconciledFor != supervisor.startedAt
         val refreshNeeded = synced && pendingCoinRefresh.isNotEmpty()
-        if (!reconcileNeeded && !refreshNeeded) return
+        val rebroadcastNeeded = synced && System.currentTimeMillis() - lastRebroadcast > REBROADCAST_INTERVAL_MS && registry?.wallets().orEmpty().isNotEmpty()
+        if (!reconcileNeeded && !refreshNeeded && !rebroadcastNeeded) return
         maintenanceRunning = true
         Thread {
             try {
                 val reg = registry
                 val rpc = supervisor.rpc.asWalletRpc()
                 if (reconcileNeeded && reg != null) {
+                    val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk().orEmpty().toSet()
+                    if (setupStatus == SetupStatus.NeedsRescan && walletSetup.walletName !in onDisk) {
+                        walletSetup.cancel()
+                        setupStatus = SetupStatus.None
+                        settings?.rescanPending = false
+                    }
                     val busy = if (setupStatus != SetupStatus.None) setOf(walletSetup.walletName) else emptySet()
                     val result = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg) { busy + removing }.reconcile(adopt = false)
                     if (result != null) {
-                        walletNamesOnDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk().orEmpty().toSet()
+                        walletNamesOnDisk = onDisk
                         reconciledFor = supervisor.startedAt
                         pendingCoinRefresh.addAll(reg.wallets().map { it.name })
                         if (reg.wallets().isNotEmpty()) markWalletReady(true)
@@ -338,6 +364,11 @@ object NodeHost {
                         if (name in removing) return@forEach
                         if (!skip) refresh.refresh(name)
                         pendingCoinRefresh.remove(name)
+                    }
+                    if (rebroadcastNeeded) {
+                        lastRebroadcast = System.currentTimeMillis()
+                        val again = org.elektronnet.mobile.wallet.Rebroadcast(rpc)
+                        registry?.wallets().orEmpty().filter { it.name !in removing }.forEach { again.run(it.name) }
                     }
                 }
             } finally {
@@ -391,7 +422,7 @@ object NodeHost {
                 registry?.setActive(walletSetup.walletName)
                 refreshWallets()
             }
-            SetupStatus.NeedsRescan, SetupStatus.Rescanning -> {
+            SetupStatus.NeedsRescan, is SetupStatus.Rescanning -> {
                 markWalletReady(true)
                 store?.rescanPending = true
                 store?.rescanWallet = walletSetup.walletName
@@ -409,7 +440,7 @@ object NodeHost {
         val chain = Chain.fromBuildName(ChainConfig.chain)
         val words = context.applicationContext.assets.open("bip39/english.txt").bufferedReader().readLines().filter { it.isNotBlank() }
         return WalletBootstrap(
-            rpc = supervisor.rpc.asWalletRpc(),
+            rpc = supervisor.rpc.asWalletRpc(timeoutMs = SCAN_TIMEOUT_MS),
             bip39 = Bip39(words),
             testnet = ChainConfig.isTestnet,
             removeWalletFiles = { name -> org.elektronnet.mobile.wallet.deleteWalletEverywhere(root, chain.subdir, name) },
@@ -440,6 +471,8 @@ object NodeHost {
     }
 
     var incomingUri: String? by mutableStateOf(null)
+
+    val isRunning: Boolean get() = runningSupervisor() != null
 
     private fun runningSupervisor() = controller?.current?.takeIf { it.state == NodeState.Running }
 
@@ -509,7 +542,10 @@ object NodeHost {
         val supervisor = runningSupervisor() ?: return null
         val root = datadir ?: return null
         val chain = Chain.fromBuildName(ChainConfig.chain)
-        return org.elektronnet.mobile.wallet.WalletRestore(supervisor.rpc.asWalletRpc()) { name ->
+        return org.elektronnet.mobile.wallet.WalletRestore(
+            supervisor.rpc.asWalletRpc(timeoutMs = SCAN_TIMEOUT_MS),
+            testnet = ChainConfig.isTestnet,
+        ) { name ->
             org.elektronnet.mobile.wallet.deleteWalletEverywhere(root, chain.subdir, name)
         }
     }
@@ -523,9 +559,9 @@ object NodeHost {
         refreshWallets()
     }
 
-    fun restoreWalletFile(file: File): org.elektronnet.mobile.wallet.RestoreResult {
+    fun restoreWalletFile(file: File, passphrase: String? = null): org.elektronnet.mobile.wallet.RestoreResult {
         val restore = walletRestore() ?: return org.elektronnet.mobile.wallet.RestoreResult.Failed(org.elektronnet.mobile.wallet.RestoreFailure.NodeNotReady)
-        val result = restore.restore(file, liveWalletName())
+        val result = restore.restore(file, liveWalletName(), passphrase)
         if (result is org.elektronnet.mobile.wallet.RestoreResult.Restored && result.encrypted) registerRestored(result.walletName)
         return result
     }

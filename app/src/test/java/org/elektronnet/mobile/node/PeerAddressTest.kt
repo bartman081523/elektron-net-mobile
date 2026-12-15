@@ -18,8 +18,6 @@ class PeerAddressTest {
         assertEquals("$i2p:0", PeerAddress.parse(i2p))
         assertEquals("$i2p:0", PeerAddress.parse("$i2p:1234"))
         assertEquals(i2p, PeerAddress.shown("$i2p:0"))
-        assertNull(PeerAddress.parse("example.com"))
-        assertNull(PeerAddress.parse("1.2.3.4:8333"))
         assertNull(PeerAddress.parse("a".repeat(55) + ".onion"))
         assertNull(PeerAddress.parse("$onion:0"))
         assertNull(PeerAddress.parse("$onion:70000"))
@@ -27,6 +25,29 @@ class PeerAddressTest {
         assertNull(PeerAddress.parse(""))
         assertTrue(PeerAddress.isOnion(onion) && !PeerAddress.isI2p(onion))
         assertTrue(PeerAddress.isI2p("$i2p:0") && !PeerAddress.isOnion(i2p))
+    }
+
+    @Test
+    fun acceptsHostNamesAndIpv4Addresses() {
+        assertEquals("testnet4.phtn.space", PeerAddress.parse("testnet4.phtn.space"))
+        assertEquals("example.com:48333", PeerAddress.parse(" Example.COM:48333 "))
+        assertEquals("1.2.3.4:8333", PeerAddress.parse("1.2.3.4:8333"))
+        assertEquals("10.0.0.255", PeerAddress.parse("10.0.0.255"))
+        assertTrue(PeerAddress.isClearnet("testnet4.phtn.space") && !PeerAddress.isClearnet(onion) && !PeerAddress.isClearnet("$i2p:0"))
+    }
+
+    @Test
+    fun refusesWhatIsNoAddress() {
+        listOf(
+            "example", "-evil.com", "evil-.com", "a b.com", "1.2.3", "256.1.1.1", "1.2.3.4.5", "host.com:0", "host.com:70000",
+            "host.com -connect=evil", "host.com:", "evil.onion", "short.b32.i2p", "https://host.com", "host.com/path", "[::1]:8333",
+        ).forEach { assertNull(it, PeerAddress.parse(it)) }
+    }
+
+    @Test
+    fun hostNamesAreUsedWithoutTorOrI2p() {
+        val settings = NetworkSettings(TorSettings(enabled = false), I2pSettings(enabled = false), listOf("testnet4.phtn.space", onion, "$i2p:1"))
+        assertEquals(listOf("testnet4.phtn.space"), settings.activePeers())
     }
 
     @Test

@@ -31,12 +31,18 @@ class MainActivity : FragmentActivity() {
         startNode()
     }
 
+    // A biometric can be locked permanently until the user re-enrolls; the
+    // screen lock is then the only way back into the app, never a shortcut.
+    private val deviceCredentialFallback = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) AppLockState.unlock()
+    }
+
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
     }
 
     private fun splashTheme(key: String?, dark: Boolean): Int =
-        resources.getIdentifier("Theme_Elektron_Splash_${key ?: BuildConfig.DEFAULT_THEME}_${if (dark) "dark" else "light"}", "style", packageName)
+        resources.getIdentifier("Theme_Elektron_Splash_${key ?: ChainConfig.defaultTheme}_${if (dark) "dark" else "light"}", "style", packageName)
 
     @androidx.annotation.RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun rememberSplashTheme(style: Int) {
@@ -62,7 +68,7 @@ class MainActivity : FragmentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             ElektronTheme(
-                paletteKey = ui.themeKey ?: BuildConfig.DEFAULT_THEME,
+                paletteKey = ui.themeKey ?: ChainConfig.defaultTheme,
                 dark = dark,
                 effects = EffectLevel.Off,
             ) {
@@ -101,6 +107,10 @@ class MainActivity : FragmentActivity() {
             title = getString(R.string.lock_prompt),
             negative = getString(R.string.lock_cancel),
             onSuccess = AppLockState::unlock,
+            onFallbackToCredential = {
+                val intent = Biometric.confirmDeviceCredentialIntent(this, getString(R.string.lock_prompt))
+                if (intent != null) deviceCredentialFallback.launch(intent)
+            },
         )
     }
 

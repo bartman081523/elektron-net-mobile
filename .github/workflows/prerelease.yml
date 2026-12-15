@@ -117,11 +117,13 @@ jobs:
       - name: Build the APKs
         run: |
           variant=Nightly; dir=nightly
-          gradle --no-daemon -PappVersionName="$VERSION" -PappVersionCode="$VERSION_CODE" -PappNodeVersion="$NODE_VERSION" \
+          # A Maven Central rate limit (HTTP 429) would otherwise fail the release
+          # at dependency resolution; the retry keeps a 429 from costing a version.
+          bash tools/gradle-ci.sh -PappVersionName="$VERSION" -PappVersionCode="$VERSION_CODE" -PappNodeVersion="$NODE_VERSION" \
             ":app:assembleMainnet$variant" ":app:assembleTnet$variant"
           mkdir -p dist
           cp "app/build/outputs/apk/mainnet/$dir/app-mainnet-$dir.apk" "dist/Elektron-Mobile-$VERSION.apk"
-          cp "app/build/outputs/apk/tnet/$dir/app-tnet-$dir.apk" "dist/Elektron-Mobile-$VERSION-testnet.apk"
+          cp "app/build/outputs/apk/tnet/$dir/app-tnet-$dir.apk" "dist/Elektron-Mobile-$VERSION-testnet4.apk"
           (cd dist && sha256sum ./*.apk > SHA256SUMS.txt)
       - name: Release notes
         run: |
@@ -146,7 +148,7 @@ jobs:
             echo "Files:"
             echo
             echo "- \`Elektron-Mobile-$VERSION.apk\`: the Elektron app (mainnet, real coins)"
-            echo "- \`Elektron-Mobile-$VERSION-testnet.apk\`: the Elektron (T) app (testnet, coins have no value), installs next to the mainnet app"
+            echo "- \`Elektron-Mobile-$VERSION-testnet4.apk\`: the Elektron (T) app (Testnet4, coins have no value), installs next to the mainnet app"
             echo "- \`SHA256SUMS.txt\`: checksums of both files"
             echo
             echo "Verify a download with \`sha256sum -c SHA256SUMS.txt\`."
