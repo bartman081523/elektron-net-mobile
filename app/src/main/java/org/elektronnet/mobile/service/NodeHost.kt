@@ -56,6 +56,8 @@ object NodeHost {
 
     var networkPorts: org.elektronnet.mobile.node.NetworkPorts = ChainConfig.networkPorts
         private set
+    var nodePorts: org.elektronnet.mobile.node.NodePorts = org.elektronnet.mobile.node.NodePorts(ChainConfig.rpcPort, ChainConfig.p2pPort)
+        private set
     private var datadir: File? = null
     private var appContext: Context? = null
 
@@ -228,6 +230,7 @@ object NodeHost {
             }
         }
         networkPorts = ChainConfig.networkPorts.resolved()
+        nodePorts = networkPorts.resolveNodePorts(ChainConfig.rpcPort, ChainConfig.p2pPort)
         val datadir = File(app.filesDir, ChainConfig.datadirName)
         datadir.mkdirs()
         this.datadir = datadir
@@ -235,8 +238,8 @@ object NodeHost {
             binary = File(app.applicationInfo.nativeLibraryDir, "libelektrond.so"),
             datadir = datadir,
             chain = Chain.fromBuildName(ChainConfig.chain),
-            rpcPort = ChainConfig.rpcPort,
-            p2pPort = ChainConfig.p2pPort,
+            rpcPort = nodePorts.rpc,
+            p2pPort = nodePorts.p2p,
             fastprune = store.fastprune(),
             homeDir = app.filesDir,
             network = store.loadNetwork(),
