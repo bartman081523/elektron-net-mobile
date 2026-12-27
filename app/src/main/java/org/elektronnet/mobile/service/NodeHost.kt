@@ -104,16 +104,15 @@ object NodeHost {
         val supervisor = runningSupervisor() ?: return null
         val reg = registry ?: return null
         val rpc = supervisor.rpc.asWalletRpc()
-        val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk().orEmpty().toSet()
-        if (setupStatus == SetupStatus.NeedsRescan && walletSetup.walletName !in onDisk) {
-            walletSetup.cancel()
-            setupStatus = SetupStatus.None
+        val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk() ?: return null
+        if (walletSetup.cancelPendingRescanIfMissing(onDisk)) {
+            setupStatus = walletSetup.status
             settings?.rescanPending = false
         }
         val busy = if (setupStatus != SetupStatus.None) setOf(walletSetup.walletName) else emptySet()
         val reconciler = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg) { busy + removing }
-        val result = reconciler.reconcile(adopt = true) ?: return null
-        walletNamesOnDisk = onDisk
+        val result = reconciler.reconcile(adopt = true, names = onDisk) ?: return null
+        walletNamesOnDisk = onDisk.toSet()
         if (reg.wallets().isNotEmpty()) markWalletReady(true)
         refreshWallets()
         return result
@@ -340,20 +339,21 @@ object NodeHost {
                 val reg = registry
                 val rpc = supervisor.rpc.asWalletRpc()
                 if (reconcileNeeded && reg != null) {
-                    val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk().orEmpty().toSet()
-                    if (setupStatus == SetupStatus.NeedsRescan && walletSetup.walletName !in onDisk) {
-                        walletSetup.cancel()
-                        setupStatus = SetupStatus.None
-                        settings?.rescanPending = false
-                    }
-                    val busy = if (setupStatus != SetupStatus.None) setOf(walletSetup.walletName) else emptySet()
-                    val result = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg) { busy + removing }.reconcile(adopt = false)
-                    if (result != null) {
-                        walletNamesOnDisk = onDisk
-                        reconciledFor = supervisor.startedAt
-                        pendingCoinRefresh.addAll(reg.wallets().map { it.name })
-                        if (reg.wallets().isNotEmpty()) markWalletReady(true)
-                        refreshWallets()
+                    val onDisk = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg).namesOnDisk()
+                    if (onDisk != null) {
+                        if (walletSetup.cancelPendingRescanIfMissing(onDisk)) {
+                            setupStatus = walletSetup.status
+                            settings?.rescanPending = false
+                        }
+                        val busy = if (setupStatus != SetupStatus.None) setOf(walletSetup.walletName) else emptySet()
+                        val result = org.elektronnet.mobile.wallet.WalletReconciler(rpc, reg) { busy + removing }.reconcile(adopt = false, names = onDisk)
+                        if (result != null) {
+                            walletNamesOnDisk = onDisk.toSet()
+                            reconciledFor = supervisor.startedAt
+                            pendingCoinRefresh.addAll(reg.wallets().map { it.name })
+                            if (reg.wallets().isNotEmpty()) markWalletReady(true)
+                            refreshWallets()
+                        }
                     }
                 }
                 if (synced) {
@@ -362,6 +362,8 @@ object NodeHost {
                     val refresh = org.elektronnet.mobile.wallet.CoinRefresh(refreshRpc)
                     pendingCoinRefresh.toList().forEach { name ->
                         if (name in removing) return@forEach
+                        // The recovery flow handles both scans while it is pending or running.
+                        if (name == walletSetup.walletName && (setupStatus == SetupStatus.NeedsRescan || setupStatus == SetupStatus.Rescanning)) return@forEach
                         if (!skip) refresh.refresh(name)
                         pendingCoinRefresh.remove(name)
                     }
@@ -550,26 +552,41 @@ object NodeHost {
         }
     }
 
-    private fun registerRestored(name: String) {
+    private fun registerRestored(name: String, needsRescan: Boolean = false, passphrase: String? = null) {
         registry?.add(name, "")
         registry?.setActive(name)
         markWalletReady(true)
-        pendingCoinRefresh.add(name)
-        restoreNotice = name
+        if (needsRescan) {
+            walletSetup.markRescanPending(name)
+            if (passphrase != null) walletSetup.resumeRescan(passphrase)
+            settings?.rescanWallet = name
+            settings?.rescanPending = true
+            setupStatus = walletSetup.status
+        } else {
+            pendingCoinRefresh.add(name)
+            restoreNotice = name
+        }
         refreshWallets()
     }
 
+    private fun recoveryInProgress(): Boolean = walletSetup.status.inProgress || walletSetup.status == SetupStatus.NeedsRescan
+
     fun restoreWalletFile(file: File, passphrase: String? = null): org.elektronnet.mobile.wallet.RestoreResult {
+        // Recovery currently has one durable pending slot. Never overwrite another pending scan.
+        if (recoveryInProgress()) return org.elektronnet.mobile.wallet.RestoreResult.Failed(org.elektronnet.mobile.wallet.RestoreFailure.NodeNotReady)
         val restore = walletRestore() ?: return org.elektronnet.mobile.wallet.RestoreResult.Failed(org.elektronnet.mobile.wallet.RestoreFailure.NodeNotReady)
         val result = restore.restore(file, liveWalletName(), passphrase)
-        if (result is org.elektronnet.mobile.wallet.RestoreResult.Restored && result.encrypted) registerRestored(result.walletName)
+        if (result is org.elektronnet.mobile.wallet.RestoreResult.Restored && result.encrypted) {
+            registerRestored(result.walletName, result.needsRescan, passphrase)
+        }
         return result
     }
 
-    fun protectRestoredWallet(name: String, passphrase: String): org.elektronnet.mobile.wallet.RestoreFailure? {
+    fun protectRestoredWallet(name: String, passphrase: String, needsRescan: Boolean = false): org.elektronnet.mobile.wallet.RestoreFailure? {
+        if (needsRescan && recoveryInProgress()) return org.elektronnet.mobile.wallet.RestoreFailure.NodeNotReady
         val restore = walletRestore() ?: return org.elektronnet.mobile.wallet.RestoreFailure.NodeNotReady
         val failure = restore.protect(name, passphrase)
-        if (failure == null) registerRestored(name)
+        if (failure == null) registerRestored(name, needsRescan, passphrase)
         return failure
     }
 

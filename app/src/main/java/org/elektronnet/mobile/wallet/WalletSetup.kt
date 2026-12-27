@@ -54,6 +54,13 @@ class WalletSetup(
         status = SetupStatus.None
     }
 
+    // A failed listwalletdir is not evidence that the pending wallet is gone.
+    fun cancelPendingRescanIfMissing(namesOnDisk: Collection<String>?): Boolean {
+        if (status != SetupStatus.NeedsRescan || namesOnDisk == null || walletName in namesOnDisk) return false
+        cancel()
+        return true
+    }
+
     fun resumeRescan(passphrase: String) {
         rescanPassphrase = passphrase
         status = SetupStatus.NeedsRescan

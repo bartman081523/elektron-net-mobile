@@ -8,12 +8,15 @@ class WalletReconciler(
     data class Result(val dropped: List<String>, val adopted: List<String>, val loaded: List<String>)
 
     fun namesOnDisk(): List<String>? = runCatching {
-        ((rpc.call("listwalletdir", emptyList<Any?>(), null) as Map<*, *>)["wallets"] as List<*>).map { (it as Map<*, *>)["name"].toString() }
+        ((rpc.call("listwalletdir", emptyList<Any?>(), null) as Map<*, *>)["wallets"] as List<*>).map {
+            (it as Map<*, *>)["name"] as String
+        }
     }.getOrNull()
 
     // adopt = false only drops entries without a node wallet and loads listed wallets, adopt = true also lists node wallets that are missing
-    fun reconcile(adopt: Boolean = true): Result? {
-        val onDisk = namesOnDisk() ?: return null
+    // Reuse a verified snapshot so the caller and reconciliation cannot interpret different lists.
+    fun reconcile(adopt: Boolean = true, names: List<String>? = namesOnDisk()): Result? {
+        val onDisk = names ?: return null
         val keep = protectedNames()
         val dropped = registry.wallets().map { it.name }.filter { it !in onDisk && it !in keep }
         dropped.forEach { registry.remove(it) }

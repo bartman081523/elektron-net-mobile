@@ -14,7 +14,8 @@ enum class RestoreFailure {
 }
 
 sealed interface RestoreResult {
-    data class Restored(val walletName: String, val encrypted: Boolean) : RestoreResult
+    // Import may be complete while historical balances still need a rescan.
+    data class Restored(val walletName: String, val encrypted: Boolean, val needsRescan: Boolean = false) : RestoreResult
     data class Failed(val reason: RestoreFailure, val detail: String = "") : RestoreResult
     data class NeedsPassphrase(val file: File, val walletName: String) : RestoreResult
 }
@@ -142,13 +143,18 @@ class WalletRestore(
                 throw IllegalStateException(error?.get("message")?.toString() ?: "import failed")
             }
 
-            val pruneHeight = runCatching {
-                ((rpc.call("getblockchaininfo", emptyList<Any?>(), null) as? Map<*, *>)?.get("pruneheight") as? Number)?.toLong() ?: 0L
-            }.getOrDefault(0L)
-            runCatching { rpc.call("rescanblockchain", listOf(pruneHeight), walletName) }
-            runCatching { rpc.call("rescanutxoset", emptyList<Any?>(), walletName) }
-
-            return RestoreResult.Restored(walletName, isEncrypted)
+            // Keep the valid imported wallet on a temporary scan failure. NodeHost records
+            // incomplete scans for the existing sync-aware, persistent recovery flow.
+            val scanComplete = try {
+                val info = rpc.call("getblockchaininfo", emptyList<Any?>(), null) as Map<*, *>
+                val pruneHeight = (info["pruneheight"] as? Number)?.toLong() ?: 0L
+                rpc.call("rescanblockchain", listOf(pruneHeight), walletName)
+                rpc.call("rescanutxoset", emptyList<Any?>(), walletName)
+                true
+            } catch (e: Exception) {
+                false
+            }
+            return RestoreResult.Restored(walletName, isEncrypted, needsRescan = !scanComplete)
         } catch (e: Exception) {
             if (created) WalletRemover(rpc, removeWalletFiles).unloadAndDelete(walletName)
             unlocked = false
