@@ -45,12 +45,16 @@ fun RestoreFileSection() {
     var failure by remember { mutableStateOf<RestoreFailure?>(null) }
     var detail by remember { mutableStateOf("") }
     var done by remember { mutableStateOf(false) }
-    var needsPassphrase by remember { mutableStateOf<String?>(null) }
+    var needsPassphrase by remember { mutableStateOf<RestoreResult.Restored?>(null) }
+    var pendingRescan by remember { mutableStateOf(false) }
     var pendingEncryptedFile by remember { mutableStateOf<File?>(null) }
 
     val handleResult: (RestoreResult) -> Unit = { result ->
         when (result) {
-            is RestoreResult.Restored -> if (result.encrypted) done = true else needsPassphrase = result.walletName
+            is RestoreResult.Restored -> if (result.encrypted) {
+                pendingRescan = result.needsRescan
+                done = !result.needsRescan
+            } else needsPassphrase = result
             is RestoreResult.NeedsPassphrase -> pendingEncryptedFile = result.file
             is RestoreResult.Failed -> {
                 failure = result.reason
@@ -64,6 +68,7 @@ fun RestoreFileSection() {
         busy = true
         failure = null
         done = false
+        pendingRescan = false
         pendingEncryptedFile?.delete()
         pendingEncryptedFile = null
         scope.launch {
@@ -92,6 +97,13 @@ fun RestoreFileSection() {
         }
         Hint(stringResource(R.string.restore_file_hint))
         if (done) Hint(stringResource(R.string.restore_file_done))
+        if (pendingRescan) {
+            val status = NodeHost.setupStatus
+            val message = if (status is org.elektronnet.mobile.wallet.SetupStatus.Ready) {
+                if (status.partialRestore) R.string.setup_partial else R.string.restore_file_done
+            } else R.string.setup_needs_sync
+            Hint(stringResource(message))
+        }
         failure?.let {
             ErrorText(stringResource(restoreError(it)))
             if (detail.isNotBlank()) Hint(detail.take(160))
@@ -111,15 +123,20 @@ fun RestoreFileSection() {
             },
         )
     }
-    needsPassphrase?.let { name ->
+    needsPassphrase?.let { restored ->
         SetPassphraseDialog(
-            name = name,
-            onDone = { needsPassphrase = null; done = true },
+            name = restored.walletName,
+            needsRescan = restored.needsRescan,
+            onDone = {
+                needsPassphrase = null
+                pendingRescan = restored.needsRescan
+                done = !restored.needsRescan
+            },
             onCancel = {
                 needsPassphrase = null
                 scope.launch(Dispatchers.IO) {
                     // a wallet the node still has after this is not hidden, the screen says so
-                    if (!NodeHost.discardRestoredWallet(name)) failure = RestoreFailure.NotRemoved
+                    if (!NodeHost.discardRestoredWallet(restored.walletName)) failure = RestoreFailure.NotRemoved
                 }
             },
         )
@@ -170,7 +187,7 @@ private fun EnterPassphraseDialog(file: File, onDone: (RestoreResult) -> Unit, o
 }
 
 @Composable
-private fun SetPassphraseDialog(name: String, onDone: () -> Unit, onCancel: () -> Unit) {
+private fun SetPassphraseDialog(name: String, needsRescan: Boolean, onDone: () -> Unit, onCancel: () -> Unit) {
     val scope = rememberCoroutineScope()
     var value by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf("") }
@@ -207,7 +224,7 @@ private fun SetPassphraseDialog(name: String, onDone: () -> Unit, onCancel: () -
                 onClick = {
                     busy = true
                     scope.launch {
-                        val result = withContext(Dispatchers.IO) { NodeHost.protectRestoredWallet(name, value) }
+                        val result = withContext(Dispatchers.IO) { NodeHost.protectRestoredWallet(name, value, needsRescan) }
                         busy = false
                         if (result == null) onDone() else failure = result
                     }

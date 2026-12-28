@@ -1,5 +1,6 @@
 package org.elektronnet.mobile.wallet
 
+import java.io.IOException
 import org.elektronnet.mobile.node.RpcException
 
 sealed class BootstrapResult {
@@ -114,6 +115,9 @@ class WalletBootstrap(
             return RescanOutcome.Full
         } catch (e: RpcException) {
             return RescanOutcome.Failed(if (e.inWarmup) BootstrapFailure.NodeNotReady else BootstrapFailure.Unknown)
+        } catch (e: IOException) {
+            // Transport timeouts during recovery must leave it retryable, too.
+            return RescanOutcome.Failed(BootstrapFailure.NodeNotReady)
         } finally {
             if (unlocked) WalletLock.lock(rpc, walletName, passphrase)
         }

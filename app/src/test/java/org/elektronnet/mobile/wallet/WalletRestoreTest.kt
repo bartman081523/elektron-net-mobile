@@ -1,6 +1,7 @@
 package org.elektronnet.mobile.wallet
 
 import java.io.File
+import java.io.IOException
 import org.elektronnet.mobile.node.Json
 import org.elektronnet.mobile.node.RpcException
 import org.junit.Assert.assertEquals
@@ -12,13 +13,17 @@ class WalletRestoreTest {
     private val BIE1_VECTOR =
         "QklFMQPbAG7nwrPewWNUvxJ9c9vIP1/vXovdMaHxtBlDcLfuW0dPHpbOaFOM3cgheTQr7L6CfpdUVoUtdz4GUpeoDt+J7J0mUE/Tdll/J9EQaiGZdnnZe4csZfmGk8IdiGxdKzt6YQ7AvGdnXzwrSaI+6q56nHoO4ZRwT5x4x27F6lMKe6jnSDq5yirxkJHB1ojOxrOw9yamx2P5SYKzaKoJ8vbo9nmIr9LW7cEpWWFa+dnt/g=="
 
-    private class FakeRpc(val existingWallets: List<String> = emptyList()) {
+    private class FakeRpc(val existingWallets: List<String> = emptyList(), val failScan: String? = null) {
         val calls = mutableListOf<String>()
         val createParams = mutableListOf<Map<*, *>>()
         val importParams = mutableListOf<Any?>()
 
         val rpc = WalletRpc { method, params, _ ->
             calls += method
+            if (method == failScan) {
+                if (method == "rescanblockchain") throw IOException("scan timeout")
+                throw RpcException(-28, "node warming up")
+            }
             when (method) {
                 "listwalletdir" -> Json.parse("""{"wallets": [${existingWallets.joinToString(",") { """{"name":"$it"}""" }}]}""")
                 "restorewallet" -> null
@@ -100,11 +105,49 @@ class WalletRestoreTest {
         val restored = result as RestoreResult.Restored
         assertEquals("elektron_restored", restored.walletName)
         assertTrue(restored.encrypted)
+        assertEquals(false, restored.needsRescan)
         assertTrue(fake.calls.contains("createwallet"))
         assertTrue(fake.calls.contains("walletpassphrase"))
         assertTrue(fake.calls.contains("getdescriptorinfo"))
         assertTrue(fake.calls.contains("importdescriptors"))
         temp.delete()
+    }
+
+    @Test
+    fun failedBlockOrUtxoScanKeepsImportedWalletForRetry() {
+        val temp = File.createTempFile("electrum_scan", ".dat").apply {
+            writeText(BIE1_VECTOR)
+            deleteOnExit()
+        }
+        try {
+            for (method in listOf("getblockchaininfo", "rescanblockchain", "rescanutxoset")) {
+                val fake = FakeRpc(failScan = method)
+                val removed = mutableListOf<String>()
+                val restore = WalletRestore(fake.rpc, testnet = false) { removed += it }
+                val result = restore.restore(temp, "elektron_restored", "testpassword123")
+                assertEquals(RestoreResult.Restored("elektron_restored", true, needsRescan = true), result)
+                assertTrue(fake.calls.contains(method))
+                assertTrue(fake.calls.contains("walletlock"))
+                if (method != "rescanutxoset") assertTrue(!fake.calls.contains("rescanutxoset"))
+                assertTrue(removed.isEmpty())
+                assertTrue(!fake.calls.contains("unloadwallet"))
+            }
+        } finally {
+            temp.delete()
+        }
+    }
+
+    @Test
+    fun unencryptedImportCarriesPendingScanThroughTheProtectionFlow() {
+        val json = """{"wallet_type":"standard","use_encryption":false,"keystore":{"seed":"unlock bitter quit enjoy pool enrich color awful taxi swarm general buffalo","seed_type":"segwit"}}"""
+        val temp = File.createTempFile("electrum_plain_scan", ".dat").apply { writeText(json) }
+        try {
+            val fake = FakeRpc(failScan = "rescanutxoset")
+            val result = WalletRestore(fake.rpc) {}.restore(temp, "elektron_plain")
+            assertEquals(RestoreResult.Restored("elektron_plain", false, needsRescan = true), result)
+        } finally {
+            temp.delete()
+        }
     }
 
     @Test
