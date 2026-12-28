@@ -127,6 +127,20 @@ The native node is built once per ABI and serves both flavors, so the testnet bu
 
 Do not clear app data if you want to keep the synchronized node and wallet database. Clearing data forces a full resync. Funds remain recoverable from the recovery phrase.
 
+### Optional local Git hooks
+
+The regression-check scripts can be run manually with `bash tools/pre-commit-check.sh`
+and `bash tools/pre-pr-test.sh`. To opt in to running them automatically on commit
+and push, run `bash tools/install-hooks.sh` once in your checkout. The installer
+sets the repository's local `core.hooksPath` to `.githooks` (shared by linked
+worktrees), but refuses to replace an existing hooks path or non-sample hooks
+in Git's default hooks directory. Ordinary Gradle builds never install hooks or
+modify your Git configuration. If you already manage your hooks, integrate the
+scripts manually instead.
+
+To disable hooks installed this way, run `git config --local --unset core.hooksPath`
+in the checkout, provided you have not since changed that setting.
+
 ### Releases
 
 Signed APKs are published under Releases as "Elektron Mobile v<version>", built by `.github/workflows/release.yml` with the release key from a pushed tag or a manual run (test builds come from the manual `prerelease` workflow, see [`doc-elektron/guideline-release-signing.md`](./doc-elektron/guideline-release-signing.md)), with the node built fresh from `elektron-net` (see [`doc-elektron/guideline-distribution-and-signing.md`](./doc-elektron/guideline-distribution-and-signing.md) §6.1). Each release has the mainnet APK, the testnet APK and `SHA256SUMS.txt`. What each wallet version added is listed in [`doc-elektron/CHANGELOG-Release-m0.1.0.md`](./doc-elektron/CHANGELOG-Release-m0.1.0.md) and the files for the later versions next to it, the newest is [`CHANGELOG-Release-m0.2.0.md`](./doc-elektron/CHANGELOG-Release-m0.2.0.md). Versions look like `v4.0.6-m0.2.0`: the Elektron Net node version, then `m` and the wallet version, so the wallet can be updated without a new node (distribution guideline §8.1). Test builds without a release key are signed with one fixed public test key (`app/test-signing`), so they can update each other and keep their data. A pre-release (test build) and a release never update each other: the signatures and application IDs differ, so switching means a fresh install and a new setup. Export the wallet file or keep the recovery phrase first. Update a pre-release with a newer pre-release and a release with a newer release.
