@@ -72,13 +72,18 @@ data class NetworkSettings(
 ) {
     fun normalized(): NetworkSettings = NetworkSettings(tor.normalized(), i2p.normalized(), peers.mapNotNull(PeerAddress::parse).distinct().take(MAX_PEERS))
 
-    // peers added by hand, only those of a network that is switched on
-    fun activePeers(): List<String> = normalized().peers.filter { (PeerAddress.isOnion(it) && tor.enabled) || (PeerAddress.isI2p(it) && i2p.enabled) }
+    // peers added by hand, those of Tor and I2P only while that network is switched on
+    fun activePeers(): List<String> = normalized().peers.filter { PeerAddress.isClearnet(it) || (PeerAddress.isOnion(it) && tor.enabled) || (PeerAddress.isI2p(it) && i2p.enabled) }
 
     companion object {
         const val MAX_PEERS = 50
     }
 }
+
+data class NodePorts(
+    val rpc: Int,
+    val p2p: Int,
+)
 
 data class NetworkPorts(
     val torSocks: Int = 9050,
@@ -99,15 +104,67 @@ data class NetworkPorts(
         return NetworkPorts(pick(torSocks), pick(torControl), pick(i2pSam))
     }
 
+    // Moves RPC and P2P (+1 Tor onion) off the chain defaults when another node already binds them
+    fun resolveNodePorts(
+        preferredRpc: Int,
+        preferredP2p: Int,
+        isLoopbackFree: (Int) -> Boolean = ::loopbackFree,
+        isAnyFree: (Int) -> Boolean = ::anyFree,
+    ): NodePorts {
+        val taken = mutableSetOf(torSocks, torControl, i2pSam)
+        fun pickLoopback(preferred: Int): Int {
+            var port = preferred
+            repeat(MAX_TRIES) {
+                if (port <= MAX_PORT && port !in taken && isLoopbackFree(port)) {
+                    return port.also { taken.add(it) }
+                }
+                port += STEP
+            }
+            return preferred.also { taken.add(it) }
+        }
+        fun pickP2p(preferred: Int): Int {
+            var port = preferred
+            repeat(MAX_TRIES) {
+                if (
+                    port + 1 <= MAX_PORT &&
+                    port !in taken &&
+                    (port + 1) !in taken &&
+                    isAnyFree(port) &&
+                    isLoopbackFree(port) &&
+                    isLoopbackFree(port + 1)
+                ) {
+                    return port.also {
+                        taken.add(it)
+                        taken.add(it + 1)
+                    }
+                }
+                port += STEP
+            }
+            return preferred.also { taken.add(it) }
+        }
+        return NodePorts(rpc = pickLoopback(preferredRpc), p2p = pickP2p(preferredP2p))
+    }
+
     companion object {
         val Testnet = NetworkPorts(torSocks = 19050, torControl = 19051, i2pSam = 17656)
         private const val STEP = 10
         private const val MAX_TRIES = 50
+        private const val MAX_PORT = 65535
 
         fun loopbackFree(port: Int): Boolean = try {
             java.net.ServerSocket().use {
                 it.reuseAddress = false
                 it.bind(java.net.InetSocketAddress(NetworkArgs.LOOPBACK, port))
+            }
+            true
+        } catch (e: java.io.IOException) {
+            false
+        }
+
+        fun anyFree(port: Int): Boolean = try {
+            java.net.ServerSocket().use {
+                it.reuseAddress = false
+                it.bind(java.net.InetSocketAddress(port))
             }
             true
         } catch (e: java.io.IOException) {

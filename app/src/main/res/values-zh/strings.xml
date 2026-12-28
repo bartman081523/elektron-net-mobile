@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">您的节点意外停止。</string>
     <string name="note_problem_chainstate">节点的链数据无法自行恢复。请使用节点标签页中的重置链数据。</string>
     <string name="send_needs_sync">发送需要已同步的节点。请打开“节点”标签页查看进度。</string>
+    <string name="send_offline_note">没有网络。您仍可以准备一笔付款：它会作为付款文件（PSBT）创建，如需要可用此钱包签名，之后再发送。显示的代币是上次同步时的状态，之后可能已在别处花掉。</string>
     <string name="history_empty">还没有付款。点按“收款”获取您的第一个地址。</string>
     <string name="history_limit">约 137 天前的付款不会保存在网络上。</string>
     <string name="node_title_up_to_date">您的节点已是最新。</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">已添加节点，正在连接。</string>
     <string name="net_peer_saved">已保存节点。将在节点启动时使用。</string>
     <string name="net_peer_exists">此节点已在列表中。</string>
-    <string name="net_peer_invalid">这不是有效的 Tor 或 I2P 地址。</string>
+    <string name="net_peer_invalid">这不是有效的节点地址。请使用主机名、IPv4 地址、onion 地址或 I2P 地址，端口可选。</string>
+    <string name="net_clearnet_title">按地址添加的节点</string>
+    <string name="net_clearnet_field">主机名或 IP 地址</string>
+    <string name="net_clearnet_hint">添加 Elektron 节点的主机名或 IPv4 地址，端口不是标准端口时请一并填写，例如 testnet4.phtn.space 或 203.0.113.5:48333。应用会立即连接，并在每次启动时连接。您可以随时修改列表。</string>
     <string name="balance_reused">包含重复使用地址上的 %1$s %2$s。</string>
     <string name="send_reused_hint">重复使用地址上的 %1$s %2$s 不计入此处。开启“高级付款”即可选择它们。</string>
     <string name="settings_spend_reused">自动花费重复使用地址上的币</string>

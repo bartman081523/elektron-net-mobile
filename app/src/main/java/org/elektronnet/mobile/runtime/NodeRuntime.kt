@@ -50,7 +50,7 @@ class NodeRuntime(
             } catch (e: RpcException) {
             }
         }
-        return RuntimeSnapshot(decision, state, status, Headline.from(decision, state, status), peerNetworks)
+        return RuntimeSnapshot(decision, state, status, Headline.from(decision, state, status, quietChain = org.elektronnet.mobile.ChainConfig.isTestnet), peerNetworks)
     }
 
     fun recordTotals(totalBytes: Long, network: NetworkType, nowMs: Long) {

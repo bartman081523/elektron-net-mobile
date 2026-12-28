@@ -594,7 +594,7 @@ elektron-net-mobile/
 - Output MUST be linked with 16 KB page-size compatibility (`-Wl,-z,max-page-size=16384`) to satisfy current Android and store requirements for native code.
 - Build is containerized and rootless. The output ownership problem seen with root-owned Docker output in the concept is avoided by running the container as the invoking user.
 - The Core source is not pinned to a fixed tag. See §11.1.
-- One native build serves both app flavors. Every app build, local and CI, produces the mainnet and the testnet APK (distribution guideline §4).
+- One native build serves both app flavors. Every app build, local and CI, produces the mainnet and the Testnet4 APK (distribution guideline §4).
 - Patches: only what cannot be upstreamed yet (currently the `rescanutxoset` bridge, cross-repo item X1). The patch set and its SHA-256 are part of the build manifest so a stale binary is never reused.
 - Test the unmodified Core unit tests that matter for a mobile build where feasible (snapshot, prune, wallet recovery functional tests listed in `BITCOIN_CORE_DIFF.md` §5.7) on the host build of the same fetched Core revision, and run a regtest integration suite against the x86_64 binary on an emulator.
 

@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">Node của bạn đã dừng đột ngột.</string>
     <string name="note_problem_chainstate">Dữ liệu chuỗi của node không thể tự phục hồi. Hãy dùng Đặt lại dữ liệu chuỗi ở tab Node.</string>
     <string name="send_needs_sync">Gửi tiền cần node đã đồng bộ. Mở tab Node để xem tiến trình.</string>
+    <string name="send_offline_note">Không có mạng. Bạn vẫn có thể chuẩn bị một khoản thanh toán: nó được tạo dưới dạng tệp thanh toán (PSBT), được ký bằng ví này nếu bạn muốn, và gửi sau. Số coin hiển thị là trạng thái của lần đồng bộ gần nhất và có thể đã được chi tiêu ở nơi khác.</string>
     <string name="history_empty">Chưa có giao dịch nào. Nhấn Nhận để lấy địa chỉ đầu tiên của bạn.</string>
     <string name="history_limit">Các giao dịch cũ hơn khoảng 137 ngày không được lưu trên mạng.</string>
     <string name="node_title_up_to_date">Node của bạn đã được cập nhật.</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">Đã thêm peer, nút đang kết nối.</string>
     <string name="net_peer_saved">Đã lưu peer. Sẽ được dùng khi nút khởi động.</string>
     <string name="net_peer_exists">Peer này đã có trong danh sách.</string>
-    <string name="net_peer_invalid">Đây không phải địa chỉ Tor hoặc I2P hợp lệ.</string>
+    <string name="net_peer_invalid">Đây không phải địa chỉ peer hợp lệ. Dùng tên máy chủ, địa chỉ IPv4, địa chỉ onion hoặc I2P, cổng là tùy chọn.</string>
+    <string name="net_clearnet_title">Peer theo địa chỉ</string>
+    <string name="net_clearnet_field">Tên máy chủ hoặc địa chỉ IP</string>
+    <string name="net_clearnet_hint">Thêm tên máy chủ hoặc địa chỉ IPv4 của một node Elektron, kèm cổng nếu không phải cổng chuẩn, ví dụ testnet4.phtn.space hoặc 203.0.113.5:48333. Ứng dụng kết nối ngay và mỗi lần khởi động. Bạn có thể đổi danh sách bất cứ lúc nào.</string>
     <string name="balance_reused">Bao gồm %1$s %2$s trên các địa chỉ đã dùng lại.</string>
     <string name="send_reused_hint">%1$s %2$s trên các địa chỉ đã dùng lại không được tính ở đây. Bật Thanh toán nâng cao để chọn chúng.</string>
     <string name="settings_spend_reused">Tự động chi tiêu coin trên địa chỉ đã dùng lại</string>

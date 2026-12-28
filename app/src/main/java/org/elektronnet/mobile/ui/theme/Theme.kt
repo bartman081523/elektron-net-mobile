@@ -8,11 +8,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
-import org.elektronnet.mobile.BuildConfig
+import org.elektronnet.mobile.ChainConfig
 
 val LocalEffectLevel = staticCompositionLocalOf { EffectLevel.Subtle }
 val LocalStatus = staticCompositionLocalOf { Palettes.darkStatus }
-val LocalTokens = staticCompositionLocalOf { Palettes.byKey(BuildConfig.DEFAULT_THEME).dark }
+val LocalTokens = staticCompositionLocalOf { Palettes.byKey(ChainConfig.defaultTheme).dark }
 
 private fun Tokens.toScheme(dark: Boolean): ColorScheme =
     if (dark) {
@@ -31,7 +31,7 @@ private fun Tokens.toScheme(dark: Boolean): ColorScheme =
 
 @Composable
 fun ElektronTheme(
-    paletteKey: String = BuildConfig.DEFAULT_THEME,
+    paletteKey: String = ChainConfig.defaultTheme,
     dark: Boolean = isSystemInDarkTheme(),
     effects: EffectLevel = EffectLevel.Subtle,
     content: @Composable () -> Unit,

@@ -1,5 +1,6 @@
 package org.elektronnet.mobile.wallet
 
+import java.io.IOException
 import org.elektronnet.mobile.node.Json
 import org.elektronnet.mobile.node.RpcException
 import org.junit.Assert.assertEquals
@@ -12,7 +13,7 @@ class WalletSetupTest {
     private val bip39 = Bip39(loadWordlist())
     private val pass = "correct horse battery"
 
-    private class FakeNode(var warmups: Int = 0, var utxoRescan: Boolean = false, var passphraseOk: Boolean = true) {
+    private class FakeNode(var warmups: Int = 0, var utxoRescan: Boolean = false, var passphraseOk: Boolean = true, var timeouts: Int = 0) {
         val calls = mutableListOf<String>()
         val rpc = WalletRpc { method, _, _ ->
             calls += method
@@ -23,6 +24,7 @@ class WalletSetupTest {
                 "importdescriptors" -> Json.parse("""[{"success":true},{"success":true},{"success":true},{"success":true},{"success":true}]""")
                 "getwalletinfo" -> Json.parse("""{"unlocked_until":0}""")
                 "getblockchaininfo" -> Json.parse("""{"pruneheight":5}""")
+                "rescanblockchain" -> if (timeouts-- > 0) throw IOException("scan timeout") else null
                 "help" -> if (utxoRescan) "rescanutxoset ..." else "help: unknown command: rescanutxoset"
                 else -> null
             }
@@ -108,4 +110,44 @@ class WalletSetupTest {
         s.resumeRescan(pass)
         assertEquals(SetupStatus.Ready(true), s.step(true))
     }
+
+    @Test
+    fun timeoutLeavesRecoveryPendingAndCanRetry() {
+        val node = FakeNode(utxoRescan = true, timeouts = 1)
+        val s = setup(node)
+        s.markRescanPending("restored")
+        s.resumeRescan(pass)
+        assertEquals(SetupStatus.NeedsRescan, s.step(true))
+        assertTrue(s.hasRescanPassphrase)
+        assertTrue(node.calls.contains("walletlock"))
+        assertEquals(SetupStatus.Ready(), s.step(true))
+        assertFalse(s.hasRescanPassphrase)
+    }
+
+    @Test
+    fun onlyAConfirmedMissingWalletCancelsPendingRecovery() {
+        val wallet = "elektron_2"
+        val s = setup(FakeNode())
+        s.markRescanPending(wallet)
+        s.resumeRescan(pass)
+        val registry = WalletRegistry(MemoryWalletRegistryStore())
+        registry.add(wallet, "")
+        val unavailable = WalletRpc { _, _, _ -> throw IOException("listwalletdir timeout") }
+        val reconciler = WalletReconciler(unavailable, registry)
+        val snapshot = reconciler.namesOnDisk()
+        assertEquals(null, snapshot)
+        assertFalse(s.cancelPendingRescanIfMissing(snapshot))
+        assertEquals(SetupStatus.NeedsRescan, s.status)
+        assertTrue(s.hasRescanPassphrase)
+        assertEquals(null, reconciler.reconcile(names = snapshot))
+        assertEquals(wallet, registry.wallets().single().name)
+        val malformed = WalletReconciler(WalletRpc { _, _, _ -> Json.parse("""{"wallets":[{}]}""") }, registry)
+        assertEquals(null, malformed.namesOnDisk())
+        assertFalse(s.cancelPendingRescanIfMissing(malformed.namesOnDisk()))
+        assertFalse(s.cancelPendingRescanIfMissing(listOf(wallet)))
+        assertTrue(s.cancelPendingRescanIfMissing(emptyList()))
+        assertEquals(SetupStatus.None, s.status)
+        assertFalse(s.hasRescanPassphrase)
+    }
+
 }

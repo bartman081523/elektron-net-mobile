@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">आपका नोड अचानक बंद हो गया।</string>
     <string name="note_problem_chainstate">आपके नोड का चेन डेटा अपने आप ठीक नहीं हो सकता। नोड टैब में चेन डेटा रीसेट करें का उपयोग करें।</string>
     <string name="send_needs_sync">भेजने के लिए नोड का सिंक होना ज़रूरी है। प्रगति देखने के लिए नोड टैब खोलें।</string>
+    <string name="send_offline_note">कोई नेटवर्क नहीं। फिर भी आप भुगतान तैयार कर सकते हैं: यह भुगतान फ़ाइल (PSBT) के रूप में बनता है, चाहें तो इस वॉलेट से हस्ताक्षरित होता है, और बाद में भेजा जाता है। दिखाए गए सिक्के पिछले सिंक की स्थिति हैं और तब से कहीं और खर्च हो चुके हो सकते हैं।</string>
     <string name="history_empty">अभी कोई भुगतान नहीं। अपना पहला पता पाने के लिए प्राप्त करें पर टैप करें।</string>
     <string name="history_limit">लगभग 137 दिन से पुराने भुगतान नेटवर्क पर संग्रहीत नहीं होते।</string>
     <string name="node_title_up_to_date">आपका नोड अद्यतन है।</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">पीयर जोड़ा गया, नोड जुड़ रहा है।</string>
     <string name="net_peer_saved">पीयर सहेजा गया। नोड शुरू होने पर इसका उपयोग होता है।</string>
     <string name="net_peer_exists">यह पीयर पहले से सूची में है।</string>
-    <string name="net_peer_invalid">यह मान्य Tor या I2P पता नहीं है।</string>
+    <string name="net_peer_invalid">यह मान्य पीयर पता नहीं है। होस्ट नाम, IPv4 पता, onion पता या I2P पता उपयोग करें, पोर्ट वैकल्पिक है।</string>
+    <string name="net_clearnet_title">पते से पीयर</string>
+    <string name="net_clearnet_field">होस्ट नाम या IP पता</string>
+    <string name="net_clearnet_hint">किसी Elektron नोड का होस्ट नाम या IPv4 पता जोड़ें, मानक पोर्ट न हो तो पोर्ट के साथ, जैसे testnet4.phtn.space या 203.0.113.5:48333। ऐप अभी और हर शुरुआत पर जुड़ता है। सूची कभी भी बदल सकते हैं।</string>
     <string name="balance_reused">दोबारा उपयोग किए गए पतों पर %1$s %2$s शामिल हैं।</string>
     <string name="send_reused_hint">दोबारा उपयोग किए गए पतों पर %1$s %2$s यहाँ नहीं गिने गए हैं। इन्हें चुनने के लिए उन्नत भुगतान चालू करें।</string>
     <string name="settings_spend_reused">दोबारा उपयोग किए गए पतों के सिक्के अपने आप खर्च करें</string>

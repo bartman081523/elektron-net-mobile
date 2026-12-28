@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">ノードが予期せず停止しました。</string>
     <string name="note_problem_chainstate">ノードのチェーンデータは自動では復旧できません。ノードタブのチェーンデータをリセットを使ってください。</string>
     <string name="send_needs_sync">送金には同期済みのノードが必要です。進捗はノードタブで確認できます。</string>
+    <string name="send_offline_note">ネットワークがありません。それでも支払いを準備できます。支払いファイル（PSBT）として作成され、必要ならこのウォレットで署名され、後で送信されます。表示されているコインは最後の同期時点のもので、その後に別の場所で使われている可能性があります。</string>
     <string name="history_empty">まだ支払いはありません。「受け取る」をタップして最初のアドレスを取得しましょう。</string>
     <string name="history_limit">約137日より古い支払いはネットワーク上に保存されていません。</string>
     <string name="node_title_up_to_date">ノードは最新です。</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">ピアを追加しました。ノードが接続中です。</string>
     <string name="net_peer_saved">ピアを保存しました。ノードの起動時に使われます。</string>
     <string name="net_peer_exists">このピアはすでに一覧にあります。</string>
-    <string name="net_peer_invalid">有効な Tor または I2P のアドレスではありません。</string>
+    <string name="net_peer_invalid">有効なピアアドレスではありません。ホスト名、IPv4アドレス、onionアドレス、またはI2Pアドレスを使い、ポートは省略できます。</string>
+    <string name="net_clearnet_title">アドレス指定のピア</string>
+    <string name="net_clearnet_field">ホスト名またはIPアドレス</string>
+    <string name="net_clearnet_hint">Elektronノードのホスト名またはIPv4アドレスを追加します。標準以外のポートはポート番号も付けます（例: testnet4.phtn.space、203.0.113.5:48333）。アプリは今すぐ、そして起動のたびに接続します。リストはいつでも変更できます。</string>
     <string name="balance_reused">再利用されたアドレスの %1$s %2$s を含みます。</string>
     <string name="send_reused_hint">再利用されたアドレスの %1$s %2$s はここでは数えません。選ぶには「詳細な支払い」をオンにしてください。</string>
     <string name="settings_spend_reused">再利用アドレスのコインを自動で使う</string>

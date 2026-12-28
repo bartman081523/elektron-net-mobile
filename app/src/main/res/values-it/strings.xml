@@ -37,6 +37,7 @@
     <string name="note_problem_unknown">Il nodo si è fermato in modo imprevisto.</string>
     <string name="note_problem_chainstate">I dati della catena del nodo non possono essere ripristinati da soli. Usa Reimposta i dati della catena nella scheda Nodo.</string>
     <string name="send_needs_sync">Per inviare serve un nodo sincronizzato. Apri la scheda Nodo per vedere l\'avanzamento.</string>
+    <string name="send_offline_note">Nessuna rete. Puoi comunque preparare un pagamento: viene creato come file di pagamento (PSBT), firmato con questo portafoglio se vuoi, e inviato più tardi. Le monete mostrate sono lo stato dell\'ultima sincronizzazione e potrebbero essere state spese altrove nel frattempo.</string>
     <string name="history_empty">Ancora nessun pagamento. Tocca Ricevi per ottenere il tuo primo indirizzo.</string>
     <string name="history_limit">I pagamenti più vecchi di circa 137 giorni non sono conservati sulla rete.</string>
     <string name="node_title_up_to_date">Il tuo nodo è aggiornato.</string>
@@ -848,7 +849,10 @@
     <string name="net_peer_added">Peer aggiunto, il nodo si sta connettendo.</string>
     <string name="net_peer_saved">Peer salvato. Viene usato all\'avvio del nodo.</string>
     <string name="net_peer_exists">Questo peer è già nell\'elenco.</string>
-    <string name="net_peer_invalid">Non è un indirizzo valido per Tor o I2P.</string>
+    <string name="net_peer_invalid">Non è un indirizzo di peer valido. Usa un nome host, un indirizzo IPv4, un indirizzo onion o I2P, con porta facoltativa.</string>
+    <string name="net_clearnet_title">Peer per indirizzo</string>
+    <string name="net_clearnet_field">Nome host o indirizzo IP</string>
+    <string name="net_clearnet_hint">Aggiungi il nome host o l\'indirizzo IPv4 di un nodo Elektron, con la porta se non è quella standard, per esempio testnet4.phtn.space o 203.0.113.5:48333. L\'app si collega ora e a ogni avvio. Puoi modificare l\'elenco in qualsiasi momento.</string>
     <string name="balance_reused">Include %1$s %2$s su indirizzi riutilizzati.</string>
     <string name="send_reused_hint">%1$s %2$s su indirizzi riutilizzati non sono conteggiati qui. Attiva Pagamento avanzato per sceglierli.</string>
     <string name="settings_spend_reused">Spendi automaticamente le monete su indirizzi riutilizzati</string>
