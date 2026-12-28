@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [mobilenode, main, "m[0-9]*"]
+    branches: [mobilenode, main, "m[0-9]*", "split/**", "review/**"]
   pull_request:
 
 jobs:
@@ -20,6 +20,12 @@ jobs:
         run: python3 -I tools/check-rng.py
       - name: Version scheme
         run: python3 -I tools/version.py --selftest
+      - name: Git hook regression tests
+        run: |
+          for script in tools/install-hooks.sh tools/pre-commit-check.sh tools/pre-pr-test.sh .githooks/pre-commit .githooks/pre-push; do
+            bash -n "$script"
+          done
+          python3 -I tools/test-install-hooks.py -v
       - name: Build script tests
         run: bash native-build/tests/test-fetch-core.sh
       - name: Helper release tag selection
